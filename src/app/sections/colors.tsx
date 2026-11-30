@@ -11,7 +11,7 @@ const swatches: { name: string; className: string; fgClass: string; bg: string; 
   { name: "accent", className: "bg-accent", fgClass: "text-accent-foreground", bg: "var(--accent)", fg: "var(--accent-foreground)" },
   { name: "secondary", className: "bg-secondary", fgClass: "text-secondary-foreground", bg: "var(--secondary)", fg: "var(--secondary-foreground)" },
   { name: "muted", className: "bg-muted", fgClass: "text-muted-foreground", bg: "var(--muted)", fg: "var(--muted-foreground)" },
-  { name: "destructive", className: "bg-destructive", fgClass: "text-white", bg: "var(--destructive)", fg: "white" },
+  { name: "destructive", className: "bg-destructive", fgClass: "text-destructive-foreground", bg: "var(--destructive)", fg: "var(--destructive-foreground)" },
   { name: "success", className: "bg-success", fgClass: "text-success-foreground", bg: "var(--success)", fg: "var(--success-foreground)" },
   { name: "warning", className: "bg-warning", fgClass: "text-warning-foreground", bg: "var(--warning)", fg: "var(--warning-foreground)" },
   { name: "info", className: "bg-info", fgClass: "text-info-foreground", bg: "var(--info)", fg: "var(--info-foreground)" },

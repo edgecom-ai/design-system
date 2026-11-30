@@ -36,7 +36,7 @@ const buttonVariants = cva(
           "text-destructive-emphasis hover:bg-destructive-subtle hover:text-destructive-subtle-foreground aria-expanded:bg-destructive-subtle aria-expanded:text-destructive-subtle-foreground focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         // Solid semantic fills — filled background + contrasting label.
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         success:
           "bg-success text-success-foreground hover:bg-success/90 focus-visible:ring-success/20 dark:focus-visible:ring-success/40",
         warning:

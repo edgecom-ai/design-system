@@ -1,6 +1,6 @@
 {
   "version": "v3.0.0",
-  "digest": "5076549747c239ff",
+  "digest": "50799cfb904f210f",
   "contracts": "https://design.edgecom.ai/contracts.json",
   "docs": "https://design.edgecom.ai/design.md",
   "guide": "https://design.edgecom.ai/agents.md",
@@ -10,7 +10,7 @@
     "withVariants": 34,
     "withBaseUi": 26,
     "undocumented": 1,
-    "tokenReferences": 538
+    "tokenReferences": 539
   },
   "components": [
     {
