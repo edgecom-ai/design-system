@@ -61,6 +61,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -259,7 +260,9 @@
   /* accent decoupled from primary — quiet cool-tinted hover/fill surface */
   --accent: oklch(0.965 0.012 254);
   --accent-foreground: oklch(0.35 0.03 254);
+  /* red fill w/ white label text — 4.57:1 AA */
   --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
   /* #00806C teal fill w/ white label text — 4.88:1 AA */
   --success: oklch(0.536 0.1 176.6);
   --success-foreground: oklch(0.985 0 0);
@@ -475,6 +478,7 @@
   --accent-foreground: oklch(0.9 0.02 254);
   /* deeper red so white label text clears AA — 4.74:1 (was 0.704 L, 2.77:1 FAIL) */
   --destructive: oklch(0.57 0.2 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.7 0.12 177.8);
   --success-foreground: oklch(0.18 0.02 178);
   --success-emphasis: oklch(0.78 0.13 177.8);

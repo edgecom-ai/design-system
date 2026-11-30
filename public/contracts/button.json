@@ -1,6 +1,6 @@
 {
   "version": "v3.0.0",
-  "digest": "5076549747c239ff",
+  "digest": "50799cfb904f210f",
   "contract": {
     "id": "button",
     "label": "Button",
@@ -103,6 +103,10 @@
       },
       {
         "id": "destructive-emphasis",
+        "family": "status"
+      },
+      {
+        "id": "destructive-foreground",
         "family": "status"
       },
       {

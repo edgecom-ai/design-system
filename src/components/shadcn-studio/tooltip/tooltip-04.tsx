@@ -11,7 +11,7 @@ const TooltipErrorDemo = () => {
           </Button>
         }
       />
-      <TooltipContent className='bg-destructive text-white *:last:bg-inherit'>
+      <TooltipContent className='bg-destructive text-destructive-foreground *:last:bg-inherit'>
         <p>Meter offline since 09:42</p>
       </TooltipContent>
     </Tooltip>
