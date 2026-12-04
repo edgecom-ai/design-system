@@ -60,13 +60,14 @@
             "relative-surface",
             "chart",
             "legacy",
+            "identity",
             "sidebar",
             "typography",
             "radius",
             "motion",
             "other"
           ],
-          "description": "Semantic role. 'legacy' is the migration-only palette; 'relative-surface' are alpha-over-host tokens with no absolute value."
+          "description": "Semantic role. 'legacy' is the migration-only palette; 'relative-surface' are alpha-over-host tokens with no absolute value; 'identity' is the product-or-area colour drawn only as an icon-mark."
         },
         "type": { "enum": ["color", "dimension", "fontFamily", "duration", "string"] },
         "light": { "type": "string", "minLength": 1, "description": ":root is the complete light set." },

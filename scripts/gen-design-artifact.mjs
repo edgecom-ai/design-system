@@ -303,6 +303,7 @@ const FAMILY_NOTE = {
   "relative-surface": "Surface one step from its container",
   chart: "Chart series colour — data only, never UI chrome",
   legacy: "Legacy palette — migration only, for ported plots",
+  identity: "Identity colour — which product or area this is, drawn only as an `IconMark`; never status, data or a surface tint",
   sidebar: "Sidebar",
 }
 // Only utilities the compiled stylesheet holds: a class that is not in it does

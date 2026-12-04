@@ -22,6 +22,10 @@ export const staticParams: { group: string; slug: string }[] = [
   },
   {
     "group": "foundations",
+    "slug": "identity"
+  },
+  {
+    "group": "foundations",
     "slug": "charts"
   },
   {
@@ -155,6 +159,10 @@ export const staticParams: { group: string; slug: string }[] = [
   {
     "group": "components",
     "slug": "avatar"
+  },
+  {
+    "group": "components",
+    "slug": "icon-mark"
   },
   {
     "group": "components",

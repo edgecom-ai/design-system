@@ -63,6 +63,9 @@ const LEGACY_TOKENS = [
   "legacy-peak-1", "legacy-peak-2", "legacy-peak-3", "legacy-peak-4", "legacy-peak-5", "legacy-peak-6", "legacy-peak-7",
   "legacy-window-high", "legacy-window-normal", "legacy-window-low",
 ];
+// Identity: the product-or-area colour, drawn only as an icon-mark. Each has a
+// white `-foreground`; dark lifts the fills (see the body).
+const IDENTITY = ["indigo", "violet", "plum", "magenta", "copper", "umber", "olive", "slate"];
 const TYPE_SCALE = ["caption", "body-sm", "body", "body-lg", "title", "heading", "display"];
 const RADII = ["sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
 
@@ -90,6 +93,8 @@ lines.push("  # Commodity categorical ramp (chart series) — mode-independent")
 for (const c of COMMODITIES) lines.push(`  chart-${c}: ${val(`chart-${c}-500`)}`);
 lines.push("  # LEGACY line palette — migration of existing plots only, never a new feature (light values; dark re-tunes in the body)");
 for (const r of LEGACY_TOKENS) lines.push(`  chart-${r}: ${val(`chart-${r}`)}`);
+lines.push("  # Identity — a product or area's mark only (icon-mark), never status or data; each has a white -foreground (dark lifts the fills — see the body)");
+for (const h of IDENTITY) lines.push(`  identity-${h}: ${val(`identity-${h}`)}`);
 
 lines.push("typography:");
 lines.push("  font-family: SF Pro / system-ui sans (var --font-sans)");

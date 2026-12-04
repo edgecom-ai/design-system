@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-mark",
+  "title": "Icon Mark",
+  "description": "A product or area's mark: one lucide icon on a solid identity-colour fill, beside the title that names the area. Decorative — always aria-hidden.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "edgecom-ai/design-system/theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/icon-mark.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n// The glyph size is fixed per mark size and wins over a parent's icon sizing\n// (an `ItemMedia` `icon` slot, a button), so a mark looks the same wherever it\n// is placed.\nconst iconMarkVariants = cva(\n  \"inline-flex shrink-0 items-center justify-center [&>svg]:pointer-events-none [&>svg]:shrink-0\",\n  {\n    variants: {\n      tone: {\n        indigo: \"bg-identity-indigo text-identity-indigo-foreground\",\n        violet: \"bg-identity-violet text-identity-violet-foreground\",\n        plum: \"bg-identity-plum text-identity-plum-foreground\",\n        magenta: \"bg-identity-magenta text-identity-magenta-foreground\",\n        copper: \"bg-identity-copper text-identity-copper-foreground\",\n        umber: \"bg-identity-umber text-identity-umber-foreground\",\n        olive: \"bg-identity-olive text-identity-olive-foreground\",\n        slate: \"bg-identity-slate text-identity-slate-foreground\",\n      },\n      size: {\n        sm: \"size-5 rounded-sm [&>svg]:size-3!\",\n        default: \"size-6 rounded-sm [&>svg]:size-3.5!\",\n        lg: \"size-8 rounded-md [&>svg]:size-4.5!\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  }\n)\n\ntype IconMarkTone = NonNullable<VariantProps<typeof iconMarkVariants>[\"tone\"]>\n\nfunction IconMark({\n  className,\n  tone,\n  size = \"default\",\n  ...props\n}: Omit<React.ComponentProps<\"span\">, \"aria-hidden\"> &\n  VariantProps<typeof iconMarkVariants> & { tone: IconMarkTone }) {\n  return (\n    <span\n      data-slot=\"icon-mark\"\n      data-tone={tone}\n      data-size={size}\n      className={cn(iconMarkVariants({ tone, size, className }))}\n      {...props}\n      // Decorative: the title beside the mark names the product or area.\n      aria-hidden=\"true\"\n    />\n  )\n}\n\nexport { IconMark, iconMarkVariants, type IconMarkTone }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": "Docs: https://design.edgecom.ai/components/icon-mark/ · Contract: https://design.edgecom.ai/contracts/icon-mark.json · Guardrails: https://design.edgecom.ai/design.md",
+  "type": "registry:ui"
+}
