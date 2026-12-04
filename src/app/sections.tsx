@@ -502,7 +502,7 @@ export const sections: Section[] = [
     label: "Icon mark",
     group: "Components",
     description: "A product or area's mark: a lucide icon on a solid identity colour, beside the title that names it.",
-    install: "@edgecom/icon-mark",
+    install: "@edgecom/icon-mark @edgecom/item",
     hasVariants: true,
   },
   {
