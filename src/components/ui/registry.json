@@ -545,6 +545,25 @@
       ]
     },
     {
+      "name": "icon-mark",
+      "type": "registry:ui",
+      "title": "Icon Mark",
+      "description": "A product or area's mark: one lucide icon on a solid identity-colour fill, beside the title that names the area. Decorative — always aria-hidden.",
+      "docs": "Docs: https://design.edgecom.ai/components/icon-mark/ · Contract: https://design.edgecom.ai/contracts/icon-mark.json · Guardrails: https://design.edgecom.ai/design.md",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "edgecom-ai/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "icon-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",

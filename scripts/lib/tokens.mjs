@@ -39,6 +39,7 @@ export function readBlocks(css) {
 const FAMILIES = [
   [/^chart-legacy-/, "legacy"],
   [/^chart-/, "chart"],
+  [/^identity-/, "identity"],
   [/^sidebar-/, "sidebar"],
   [/^(background|card|popover|elevated|scrim)(-foreground)?$/, "surface"],
   [/^primary(-|$)/, "brand"],

@@ -33,6 +33,7 @@ Browse every component in light/dark with copyable code at [design.edgecom.ai](h
 ## Foundations
 
 - [Semantic colors](https://design.edgecom.ai/foundations/colors/): Semantic color tokens that adapt automatically between light and dark themes.
+- [Identity colors](https://design.edgecom.ai/foundations/identity/): Eight hues that say which product or area you are in, drawn only as an icon mark, with their measured contrast in light and dark.
 - [Chart ramp](https://design.edgecom.ai/foundations/charts/): Categorical hues and sequential tint ramps for charting each commodity, plus the legacy line palette kept for migrating existing plots.
 - [Typography](https://design.edgecom.ai/foundations/typography/): The type scale, tabular figures, and heading styles used across the platform.
 - [Logo](https://design.edgecom.ai/foundations/logo/): The Edgecom wordmark and glyph, with clear-space and color guidance.
@@ -70,6 +71,7 @@ Browse every component in light/dark with copyable code at [design.edgecom.ai](h
 - [Radial gauge](https://design.edgecom.ai/components/radial-gauge/): A radial gauge — one figure against its ceiling as an arc on a 100-unit ring, toned by the status it is judged against — at card and tile sizes.
 - [Chart](https://design.edgecom.ai/components/chart/): The chart surface — ChartContainer with its config, colours and the chart theme — and the one header composition every chart card follows.
 - [Avatar](https://design.edgecom.ai/components/avatar/): A user or contact image with a text fallback and grouping.
+- [Icon mark](https://design.edgecom.ai/components/icon-mark/): A product or area's mark: a lucide icon on a solid identity colour, beside the title that names it.
 - [Field](https://design.edgecom.ai/components/field/): Label, description, and error scaffolding for form controls.
 - [Input group](https://design.edgecom.ai/components/input-group/): Attach icons, text, or buttons to an input.
 - [Scroll area](https://design.edgecom.ai/components/scroll-area/): A scrollable region with a styled scrollbar.

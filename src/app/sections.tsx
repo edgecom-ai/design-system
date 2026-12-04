@@ -19,6 +19,7 @@ export const sectionContent: Record<string, () => Promise<{ default: SectionCont
   "accessibility": () => import("./sections/accessibility"),
   "changelog": () => import("./sections/changelog"),
   "colors": () => import("./sections/colors"),
+  "identity": () => import("./sections/identity"),
   "charts": () => import("./sections/charts"),
   "typography": () => import("./sections/typography"),
   "logo": () => import("./sections/logo"),
@@ -53,6 +54,7 @@ export const sectionContent: Record<string, () => Promise<{ default: SectionCont
   "radial-gauge": () => import("./sections/radial-gauge"),
   "chart": () => import("./sections/chart"),
   "avatar": () => import("./sections/avatar"),
+  "icon-mark": () => import("./sections/icon-mark"),
   "field": () => import("./sections/field"),
   "input-group": () => import("./sections/input-group"),
   "scroll-area": () => import("./sections/scroll-area"),
@@ -176,6 +178,19 @@ export const sections: Section[] = [
       { id: "colors-emphasis", name: "Emphasis colors as text" },
       { id: "colors-chart-lines", name: "Legacy line palette on card" },
       { id: "colors-elevation", name: "Elevation surfaces" },
+    ],
+  },
+  {
+    id: "identity",
+    label: "Identity colors",
+    group: "Foundations",
+    description:
+      "Eight hues that say which product or area you are in, drawn only as an icon mark, with their measured contrast in light and dark.",
+    install: "@edgecom/theme @edgecom/icon-mark",
+    toc: [
+      { id: "identity-usage", name: "A mark, and nothing else" },
+      { id: "identity-slots", name: "The eight slots" },
+      { id: "identity-mapping", name: "One mapping per app" },
     ],
   },
   {
@@ -480,6 +495,14 @@ export const sections: Section[] = [
     group: "Components",
     description: "A user or contact image with a text fallback and grouping.",
     install: "@edgecom/avatar",
+    hasVariants: true,
+  },
+  {
+    id: "icon-mark",
+    label: "Icon mark",
+    group: "Components",
+    description: "A product or area's mark: a lucide icon on a solid identity colour, beside the title that names it.",
+    install: "@edgecom/icon-mark",
     hasVariants: true,
   },
   {

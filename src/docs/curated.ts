@@ -606,6 +606,17 @@ export const curatedApi: Record<string, CuratedApi> = {
       AvatarBadge: "A small status dot pinned to the avatar corner.",
     },
   },
+  "icon-mark": {
+    summary:
+      "A product or area's mark: one lucide icon on a solid identity-colour fill, beside the title that names the area. Decorative — always aria-hidden.",
+    parts: {
+      IconMark: "Solid identity fill (a span) holding one lucide icon in the white glyph colour.",
+    },
+    propDescriptions: {
+      "IconMark.tone": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, or the neutral slate — read from the app's one product-to-hue mapping.",
+      "IconMark.size": "sm (20 px, 12 px glyph) in a dense row, default (24 px, 14 px glyph) in a card title, lg (32 px, 18 px glyph) in a page header.",
+    },
+  },
   field: {
     summary:
       "Form-field scaffolding: a Field wraps a control with a label, description, and error; group fields with FieldGroup or a FieldSet.",

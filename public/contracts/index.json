@@ -1,16 +1,16 @@
 {
   "version": "v3.0.0",
-  "digest": "87bbb76d0c593c9e",
+  "digest": "845f439ca6a6b0b0",
   "contracts": "https://design.edgecom.ai/contracts.json",
   "docs": "https://design.edgecom.ai/design.md",
   "guide": "https://design.edgecom.ai/agents.md",
   "counts": {
-    "total": 67,
-    "authored": 19,
-    "withVariants": 34,
+    "total": 68,
+    "authored": 20,
+    "withVariants": 35,
     "withBaseUi": 26,
     "undocumented": 1,
-    "tokenReferences": 539
+    "tokenReferences": 557
   },
   "components": [
     {
@@ -911,6 +911,56 @@
       "registryItem": "edgecom-ai/design-system/hover-card",
       "docs": "https://design.edgecom.ai/components/hover-card/",
       "contract": "https://design.edgecom.ai/contracts/hover-card.json"
+    },
+    {
+      "id": "icon-mark",
+      "label": "Icon mark",
+      "aliases": [],
+      "summary": "A product or area's mark: one lucide icon on a solid identity-colour fill, beside the title that names the area. Decorative — always aria-hidden.",
+      "purpose": "A product or area's mark: a lucide icon on a solid identity-colour fill, set beside the title that names the area. It is the only place identity colour appears.",
+      "useWhen": [
+        "A card, page header, sidebar entry or list row stands for one product or area, and the reader moves between several of them.",
+        "The same product or area appears in more than one place — the mark carries its one hue to every one of them."
+      ],
+      "dontUseWhen": [
+        "The colour would mean a state. That is a status colour, through the component's own status variant.",
+        "The colour would tag data. That is a chart colour, or a commodity `badge`.",
+        "The icon is ordinary chrome or a row's own icon — that stays a plain lucide icon in `foreground` or `muted-foreground`."
+      ],
+      "variants": [
+        {
+          "name": "tone",
+          "options": [
+            "indigo",
+            "violet",
+            "plum",
+            "magenta",
+            "copper",
+            "umber",
+            "olive",
+            "slate"
+          ],
+          "default": null
+        },
+        {
+          "name": "size",
+          "options": [
+            "sm",
+            "default",
+            "lg"
+          ],
+          "default": "default"
+        }
+      ],
+      "parts": [
+        "IconMark"
+      ],
+      "status": "stable",
+      "authored": true,
+      "install": "pnpm dlx shadcn@latest add edgecom-ai/design-system/icon-mark",
+      "registryItem": "edgecom-ai/design-system/icon-mark",
+      "docs": "https://design.edgecom.ai/components/icon-mark/",
+      "contract": "https://design.edgecom.ai/contracts/icon-mark.json"
     },
     {
       "id": "input",

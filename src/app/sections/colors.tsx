@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Link } from "@/components/docs/link"
 import { cn } from "@/lib/utils";
-import { Code } from "./shared";
+import { Code, contrastRatio, resolveRgb } from "./shared";
 
 const swatches: { name: string; className: string; fgClass: string; bg: string; fg: string }[] = [
   { name: "primary", className: "bg-primary", fgClass: "text-primary-foreground", bg: "var(--primary)", fg: "var(--primary-foreground)" },
@@ -59,33 +59,6 @@ const surfaces = [
   { name: "elevated", cls: "bg-elevated" },
 ];
 
-function resolveRgb(expr: string): [number, number, number] | null {
-  const probe = document.createElement("div");
-  probe.style.color = expr;
-  probe.style.display = "none";
-  document.body.appendChild(probe);
-  const resolved = getComputedStyle(probe).color;
-  document.body.removeChild(probe);
-  if (!resolved) return null;
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 1;
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return null;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillStyle = resolved; // canvas resolves oklch()/rgb() to sRGB bytes
-  ctx.fillRect(0, 0, 1, 1);
-  const d = ctx.getImageData(0, 0, 1, 1).data;
-  return [d[0], d[1], d[2]];
-}
-
-function relLuminance([r, g, b]: [number, number, number]): number {
-  const f = (v: number) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-}
-
 function useContrast(fg: string, bg: string): number | null {
   const [ratio, setRatio] = React.useState<number | null>(null);
   React.useEffect(() => {
@@ -93,9 +66,7 @@ function useContrast(fg: string, bg: string): number | null {
       const a = resolveRgb(fg);
       const b = resolveRgb(bg);
       if (!a || !b) return setRatio(null);
-      const l1 = relLuminance(a);
-      const l2 = relLuminance(b);
-      setRatio((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05));
+      setRatio(contrastRatio(a, b));
     };
     compute();
     const obs = new MutationObserver(compute);

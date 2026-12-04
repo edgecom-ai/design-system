@@ -76,6 +76,15 @@ colors:
   chart-legacy-window-high: oklch(0.8 0.1 24)
   chart-legacy-window-normal: oklch(0.88 0.065 21)
   chart-legacy-window-low: oklch(0.94 0.03 18)
+  # Identity — a product or area's mark only (icon-mark), never status or data; each has a white -foreground (dark lifts the fills — see the body)
+  identity-indigo: oklch(0.5 0.17 284)
+  identity-violet: oklch(0.5 0.18 308)
+  identity-plum: oklch(0.5 0.17 330)
+  identity-magenta: oklch(0.53 0.19 355)
+  identity-copper: oklch(0.54 0.13 50)
+  identity-umber: oklch(0.4 0.05 42)
+  identity-olive: oklch(0.5 0.1 125)
+  identity-slate: oklch(0.48 0.03 255)
 typography:
   font-family: SF Pro / system-ui sans (var --font-sans)
   font-family-mono: SF Mono / ui-monospace (var --font-mono)
@@ -161,6 +170,7 @@ Colors are semantic tokens. Reach for the token by **role**, not by how it looks
 - **Relative surfaces:** `track` + `track-active` — the sunken segmented strip and the tab raised on it, in the `tabs` `adaptive` variant. Unlike every other surface token these are an **alpha over whatever is behind them**, not a fixed value: a strip that must read as "one step below my parent" has no absolute lightness, so an opaque one collapses to 1.00:1 the moment it lands on a surface of its own value. Light darkens, dark lightens (dark `background` is already near-black and has nowhere to go). They are the second colour set for that strip, not a replacement — the `default` variant's absolute `muted` track stays the right choice on a plain surface. `table-header` is the same kind of surface, lighter than the track: the `table` `strong` header band, a light step from whatever the table sits on — a `card` included — that stays a band rather than a block.
 - **Charts / commodities:** `chart-1..5` alias the `500` step of the five named commodity ramps `chart-{electricity,water,gas,temperature,emissions}-{100..900}` (one hue per commodity); `chart-misc-{100..900}` is a sixth ramp (violet) for miscellaneous/uncategorized data, outside the `chart-1..5` rotation. All commodity ramps are mode-independent — `100` is the lightest step in both themes.
 - **Legacy line palette (migration only):** `chart-legacy-line-{teal,green,brown,orange,red,magenta,sky,yellow,lime,wine,olive,steel,emerald,cyan,purple}`, `chart-legacy-peak-1..7`, `chart-legacy-window-{high,normal,low}` — the hues a product's *existing* plots are already read by, owned here so that product can delete its literals. Never for a new feature; no Tailwind utility exposes them (see *Legacy line palette*).
+- **Identity:** `identity-{indigo,violet,plum,magenta,copper,umber,olive,slate}`, each with a white `-foreground` — which product or area you are in, drawn only as an `icon-mark` (see *Identity*).
 - **Sidebar:** `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-accent`, `sidebar-border`, `sidebar-ring` (+ foregrounds).
 
 ### Which shade to use
@@ -197,6 +207,19 @@ A handful of existing demand plots, and a second set of existing plots, are read
 - **Reds tag data here, not status.** `chart-legacy-line-red` (hue 29) — which also stands for the second set's two reds, 0.033 and 0.045 from it — and the `chart-legacy-window-*` reds sit in `destructive`'s band, alongside `chart-gas` and `chart-emissions`. They mean a line and a peak window, never an error — and `destructive` is never a line on a plot.
 - **Window bands are fills, not lines.** `chart-legacy-window-{high,normal,low}` grade the peak-window bands by rank (ranks 1–2, rank 3, rank 4 and past). They are read against the lines drawn over them, so each rank is a tint of the window red that keeps every legacy line at or above roughly 2:1 against it — light grading toward white, dark toward the card — and the softest band never becomes the brightest thing on a dark plot. A plot with a single unranked window draws it with `window-low`, the softest grade in both themes.
 
+### Identity
+
+Some screens need colour that says **which product or area you are in** — a home page of area cards, a sidebar of products. That colour is the `identity-*` family, and it is kept apart from every other colour: status means a state, a commodity hue means data, the brand blue means the brand, and an identity hue means *this area*.
+
+- **Identity colour appears only as a mark.** The mark is the `icon-mark` component: a solid `identity-*` fill with its `-foreground` glyph (a lucide icon), beside the title that names the area. Never a wash, a gradient, a tinted surface, a text colour, a row's own icon, a border or a chart series — the card, row or header around a mark keeps its neutral colours. No tint, gradient or shadow on the mark itself.
+- **Each product or area keeps one hue everywhere** — its sidebar entry, its card heading and its page header, in every app.
+- **Identity is not status.** Never choose a hue to suggest good or bad, and never use a status colour (or the brand blue, or a chart colour) as an identity.
+- **At most one mark per card or row.**
+- **Named by hue, never by product.** The design system never says which product is which; each app keeps its product-to-hue mapping in one place and reads every mark through it, never a tone chosen at the call site — the same pattern as the legacy line palette's series mapping.
+- **The mark is decorative.** It is `aria-hidden`; the title beside it names the area, so a mark is never the only label.
+- **Eight slots: seven hues and the neutral `slate`.** Every slot is measured on 8-bit sRGB in both themes: its white glyph on the fill ≥ 4.5:1, the fill on `card` ≥ 3:1, every fill ≥ 0.08 OKLab from `destructive`, `warning`, `success`, `info` and `primary`, and every pair of identity fills ≥ 0.065 apart, so neighbours stay distinct side by side. The glyph is pure white, `oklch(1 0 0)`: the 0.985 white of the other foregrounds drops dark `copper` and dark `olive` to 4.49:1.
+- **Where the slots sit close.** `umber` is darker than the others in light (L 0.40 against 0.48–0.54) — the teal–sky band belongs to `success` and `info`, and the hues left between the status colours clear every bar only a step down in lightness. In light, `copper` sits 0.043 from `warning-emphasis`, warning's *text* shade: as a filled mark with a white glyph it does not read as warning text, but never set warning text beside a copper mark to mean the same thing. In dark, `violet` is 0.025 from `chart-misc-500`; a mark never draws data, so the two never share a role.
+
 ### Brand blue is mode-independent
 
 The brand blue (`primary`, used for `bg-primary` fills and buttons) is deliberately the **same value in light and dark** — don't lighten or re-tune it in dark the way most tokens shift. If you need a lighter primary as **text** in dark mode, use `primary-emphasis`, never a lightened base.
@@ -209,6 +232,7 @@ Dark is the `.dark` class on the root; portaled content (dropdowns, popovers, to
 - **Scrim deepens:** light `oklch(0.16 0.01 254 / 0.4)` → dark `oklch(0.08 0.008 254 / 0.7)`.
 - **`primary` unchanged**; `primary-emphasis` lightens to `oklch(0.72 0.14 254)` for text-on-dark.
 - **The active/hover highlight (`accent` / `sidebar-accent`) must stay a subtle light-blue tint** in dark, not a near-neutral grey — if it looks flat, tune `--accent` in `.dark`, not per-component.
+- **Identity fills lift in dark:** +0.05 in lightness (`copper` +0.03, since +0.04 drops its glyph under 4.5:1; `umber` +0.14), so each clears 3:1 on the dark `card` and keeps its white glyph at 4.5:1.
 - **`-subtle` status pairs must clear 4.5:1 in dark too.** A `-subtle` surface + its `-subtle-foreground` must clear 4.5:1 in dark as well as light; dark often needs its own explicit `-subtle-foreground` (the light `-emphasis` is usually too dark on a dark tint). e.g. dark destructive: surface `oklch(0.27 0.072 27)`, text `oklch(0.87 0.11 22)`.
 
 **Always verify new or tuned colors in both themes** (the live *Semantic colors* page has a contrast meter).
@@ -443,6 +467,7 @@ Never a **zero gap** — touching bars read as one solid block. **Round only the
 - Use semantic tokens for every color; test in light **and** dark.
 - Pick status/commodity colors strictly by meaning.
 - Colour a new chart from the commodity ramp (`chart-*` by meaning, `chart-misc`, `chart-1..5`) and semantic tokens only; touch `chart-legacy-*` solely when porting an existing plot, through the product's one series-to-hue mapping, never a literal.
+- Mark a product or area with one `icon-mark` in its identity hue, beside the title that names it, read from the app's one product-to-hue mapping — the same hue in its sidebar entry, card heading and page header.
 - Default badges to `outline`; reserve primary `default` for one key highlight.
 - Use the rem type, spacing, and radius scales.
 - Keep overlays dismissible — a top-right close (X) on every dialog/sheet, except the `alert-dialog`.
@@ -478,6 +503,7 @@ Never a **zero gap** — touching bars read as one solid block. **Round only the
 - Don't hand-tint a `TabsList` with a `bg-*` override to make it visible on its host — that's what the `adaptive` colour set is for.
 - Don't make dark `popover` equal to `card`, and don't hardcode a modal scrim — overlays sit above cards; scrims use the `scrim` token.
 - Don't add accent bars (colored border strips) to signal status — use the component's `-subtle`/`-emphasis` variant.
+- Don't spread an identity hue beyond its mark — no wash, gradient, tinted card, text, border, row icon or chart series in `identity-*` — and never choose one to suggest status, or use a status or chart colour as an identity.
 - Don't put icons in table cells unless asked; don't let edge cells sit flush to the card border (align them to the card's `--card-spacing`).
 - Don't give tooltips a `max-w`/fixed width that wraps the text; don't pin a side that lets one run off-screen (let it flip/shift within the viewport); don't let a container clip one (keep it portaled).
 - Don't fix a row menu clipped by an `overflow-x-auto` table with `min-height` or by switching the wrapper to `overflow: visible` — the menu portals to the app root, so nothing clips it; and a table with pinned columns needs its scroll container intact.

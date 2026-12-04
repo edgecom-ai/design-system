@@ -1,7 +1,7 @@
 {
   "$schema": "https://design.edgecom.ai/schemas/contracts.schema.json",
   "version": "v3.0.0",
-  "digest": "87bbb76d0c593c9e",
+  "digest": "845f439ca6a6b0b0",
   "sources": [
     "src/components/ui/*.tsx",
     "src/app/sections.tsx",
@@ -10,12 +10,12 @@
   ],
   "generator": "scripts/gen-contracts.mjs",
   "counts": {
-    "total": 67,
-    "authored": 19,
-    "withVariants": 34,
+    "total": 68,
+    "authored": 20,
+    "withVariants": 35,
     "withBaseUi": 26,
     "undocumented": 1,
-    "tokenReferences": 539
+    "tokenReferences": 557
   },
   "contracts": [
     {
@@ -3643,6 +3643,187 @@
         "A hover card on a plain `span`, unreachable by keyboard.",
         "Moving a value users scan for into a hover card to tidy a table.",
         "A hover card holding the only Edit button for a row."
+      ],
+      "status": "stable",
+      "replaces": null,
+      "deprecated": null,
+      "authored": true
+    },
+    {
+      "id": "icon-mark",
+      "label": "Icon mark",
+      "aliases": [],
+      "registryItem": "edgecom-ai/design-system/icon-mark",
+      "install": "pnpm dlx shadcn@latest add edgecom-ai/design-system/icon-mark",
+      "docs": "https://design.edgecom.ai/components/icon-mark/",
+      "source": "src/components/ui/icon-mark.tsx",
+      "summary": "A product or area's mark: one lucide icon on a solid identity-colour fill, beside the title that names the area. Decorative — always aria-hidden.",
+      "purpose": "A product or area's mark: a lucide icon on a solid identity-colour fill, set beside the title that names the area. It is the only place identity colour appears.",
+      "useWhen": [
+        "A card, page header, sidebar entry or list row stands for one product or area, and the reader moves between several of them.",
+        "The same product or area appears in more than one place — the mark carries its one hue to every one of them."
+      ],
+      "dontUseWhen": [
+        "The colour would mean a state. That is a status colour, through the component's own status variant.",
+        "The colour would tag data. That is a chart colour, or a commodity `badge`.",
+        "The icon is ordinary chrome or a row's own icon — that stays a plain lucide icon in `foreground` or `muted-foreground`."
+      ],
+      "base": null,
+      "parts": [
+        {
+          "name": "IconMark",
+          "description": "Solid identity fill (a span) holding one lucide icon in the white glyph colour."
+        }
+      ],
+      "props": [
+        {
+          "part": "IconMark",
+          "name": "tone",
+          "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"slate\"",
+          "default": null,
+          "description": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, or the neutral slate — read from the app's one product-to-hue mapping."
+        },
+        {
+          "part": "IconMark",
+          "name": "size",
+          "type": "\"sm\" | \"default\" | \"lg\"",
+          "default": "\"default\"",
+          "description": "sm (20 px, 12 px glyph) in a dense row, default (24 px, 14 px glyph) in a card title, lg (32 px, 18 px glyph) in a page header."
+        }
+      ],
+      "variants": [
+        {
+          "name": "tone",
+          "options": [
+            "indigo",
+            "violet",
+            "plum",
+            "magenta",
+            "copper",
+            "umber",
+            "olive",
+            "slate"
+          ],
+          "default": null
+        },
+        {
+          "name": "size",
+          "options": [
+            "sm",
+            "default",
+            "lg"
+          ],
+          "default": "default"
+        }
+      ],
+      "states": [],
+      "responsive": [],
+      "tokens": [
+        {
+          "id": "identity-copper",
+          "family": "identity"
+        },
+        {
+          "id": "identity-copper-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-indigo",
+          "family": "identity"
+        },
+        {
+          "id": "identity-indigo-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-magenta",
+          "family": "identity"
+        },
+        {
+          "id": "identity-magenta-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-olive",
+          "family": "identity"
+        },
+        {
+          "id": "identity-olive-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-plum",
+          "family": "identity"
+        },
+        {
+          "id": "identity-plum-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-slate",
+          "family": "identity"
+        },
+        {
+          "id": "identity-slate-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-umber",
+          "family": "identity"
+        },
+        {
+          "id": "identity-umber-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-violet",
+          "family": "identity"
+        },
+        {
+          "id": "identity-violet-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "radius-md",
+          "family": "radius"
+        },
+        {
+          "id": "radius-sm",
+          "family": "radius"
+        }
+      ],
+      "requires": [
+        "A `tone` read from the app's one product-to-hue mapping, never chosen at the call site.",
+        "A title beside the mark that names the product or area."
+      ],
+      "forbids": [
+        "Identity colour anywhere but the mark: a wash, a gradient, a tinted surface, a text colour, a border or a chart series.",
+        "A tint, gradient or shadow on the mark itself — it is a solid fill with its white glyph.",
+        "A tone chosen to suggest good or bad, or a status colour used as an identity.",
+        "More than one mark in a card or row."
+      ],
+      "rules": [
+        "One hue per product or area, everywhere it appears: the sidebar entry, the card heading and the page header, in every app.",
+        "Sizes: `sm` (20 px, 12 px glyph) in a dense row, `default` (24 px, 14 px glyph) in a card title, `lg` (32 px, 18 px glyph) in a page header.",
+        "In a list row, put the mark in `ItemMedia`."
+      ],
+      "behavior": {},
+      "a11y": {
+        "attributes": [
+          "aria-hidden"
+        ],
+        "requirements": [
+          "The mark is decorative and always `aria-hidden`; the title beside it is the accessible name, so a mark is never the only label."
+        ]
+      },
+      "examples": [
+        "`<CardTitle className=\"flex items-center gap-2.5\"><IconMark tone={areaTone.library}><BookOpenIcon /></IconMark>Library</CardTitle>` — the mark leads the card title.",
+        "`<ItemMedia><IconMark tone={areaTone.trails}><MountainIcon /></IconMark></ItemMedia>` — a list row leads with the area's mark."
+      ],
+      "antiPatterns": [
+        "A card washed in the area's hue at low opacity, or a gradient from the hue into the card.",
+        "A pastel tile behind the icon, hand-built from a tinted chart or status colour.",
+        "Two areas in one app sharing a hue, or one area taking a different hue on another screen."
       ],
       "status": "stable",
       "replaces": null,

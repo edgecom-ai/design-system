@@ -70,6 +70,22 @@
           "color-chart-misc-500": "var(--chart-misc-500)",
           "color-chart-misc-700": "var(--chart-misc-700)",
           "color-chart-misc-900": "var(--chart-misc-900)",
+          "color-identity-indigo": "var(--identity-indigo)",
+          "color-identity-indigo-foreground": "var(--identity-indigo-foreground)",
+          "color-identity-violet": "var(--identity-violet)",
+          "color-identity-violet-foreground": "var(--identity-violet-foreground)",
+          "color-identity-plum": "var(--identity-plum)",
+          "color-identity-plum-foreground": "var(--identity-plum-foreground)",
+          "color-identity-magenta": "var(--identity-magenta)",
+          "color-identity-magenta-foreground": "var(--identity-magenta-foreground)",
+          "color-identity-copper": "var(--identity-copper)",
+          "color-identity-copper-foreground": "var(--identity-copper-foreground)",
+          "color-identity-umber": "var(--identity-umber)",
+          "color-identity-umber-foreground": "var(--identity-umber-foreground)",
+          "color-identity-olive": "var(--identity-olive)",
+          "color-identity-olive-foreground": "var(--identity-olive-foreground)",
+          "color-identity-slate": "var(--identity-slate)",
+          "color-identity-slate-foreground": "var(--identity-slate-foreground)",
           "color-ring": "var(--ring)",
           "color-input": "var(--input)",
           "color-border": "var(--border)",
@@ -150,7 +166,7 @@
           "animate-skeleton-shimmer": "skeleton-shimmer 1.8s ease-in-out infinite"
         },
         "light": {
-          "edgecom-theme": "\"v3.0.0 87bbb76d0c593c9e\"",
+          "edgecom-theme": "\"v3.0.0 845f439ca6a6b0b0\"",
           "font-sans": "ui-sans-serif, -apple-system, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
           "font-heading": "var(--font-sans)",
@@ -268,6 +284,22 @@
           "chart-legacy-window-high": "oklch(0.8 0.1 24)",
           "chart-legacy-window-normal": "oklch(0.88 0.065 21)",
           "chart-legacy-window-low": "oklch(0.94 0.03 18)",
+          "identity-indigo": "oklch(0.5 0.17 284)",
+          "identity-indigo-foreground": "oklch(1 0 0)",
+          "identity-violet": "oklch(0.5 0.18 308)",
+          "identity-violet-foreground": "oklch(1 0 0)",
+          "identity-plum": "oklch(0.5 0.17 330)",
+          "identity-plum-foreground": "oklch(1 0 0)",
+          "identity-magenta": "oklch(0.53 0.19 355)",
+          "identity-magenta-foreground": "oklch(1 0 0)",
+          "identity-copper": "oklch(0.54 0.13 50)",
+          "identity-copper-foreground": "oklch(1 0 0)",
+          "identity-umber": "oklch(0.4 0.05 42)",
+          "identity-umber-foreground": "oklch(1 0 0)",
+          "identity-olive": "oklch(0.5 0.1 125)",
+          "identity-olive-foreground": "oklch(1 0 0)",
+          "identity-slate": "oklch(0.48 0.03 255)",
+          "identity-slate-foreground": "oklch(1 0 0)",
           "radius": "0.625rem",
           "sidebar": "oklch(0.985 0.002 254)",
           "sidebar-foreground": "oklch(0.16 0.01 254)",
@@ -345,6 +377,22 @@
           "chart-legacy-window-high": "oklch(0.4 0.11 24)",
           "chart-legacy-window-normal": "oklch(0.34 0.075 22)",
           "chart-legacy-window-low": "oklch(0.28 0.04 16)",
+          "identity-indigo": "oklch(0.55 0.17 284)",
+          "identity-indigo-foreground": "oklch(1 0 0)",
+          "identity-violet": "oklch(0.55 0.18 308)",
+          "identity-violet-foreground": "oklch(1 0 0)",
+          "identity-plum": "oklch(0.55 0.17 330)",
+          "identity-plum-foreground": "oklch(1 0 0)",
+          "identity-magenta": "oklch(0.58 0.19 355)",
+          "identity-magenta-foreground": "oklch(1 0 0)",
+          "identity-copper": "oklch(0.57 0.13 50)",
+          "identity-copper-foreground": "oklch(1 0 0)",
+          "identity-umber": "oklch(0.54 0.05 42)",
+          "identity-umber-foreground": "oklch(1 0 0)",
+          "identity-olive": "oklch(0.55 0.1 125)",
+          "identity-olive-foreground": "oklch(1 0 0)",
+          "identity-slate": "oklch(0.53 0.03 255)",
+          "identity-slate-foreground": "oklch(1 0 0)",
           "sidebar": "oklch(0.205 0.008 254)",
           "sidebar-foreground": "oklch(0.985 0 0)",
           "sidebar-primary": "oklch(0.514 0.161 254.3)",
@@ -953,6 +1001,25 @@
         }
       ],
       "docs": "Docs: https://design.edgecom.ai/components/hover-card/ · Contract: https://design.edgecom.ai/contracts/hover-card.json · Guardrails: https://design.edgecom.ai/design.md",
+      "type": "registry:ui"
+    },
+    {
+      "name": "icon-mark",
+      "title": "Icon Mark",
+      "description": "A product or area's mark: one lucide icon on a solid identity-colour fill, beside the title that names the area. Decorative — always aria-hidden.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "edgecom-ai/design-system/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/icon-mark.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "Docs: https://design.edgecom.ai/components/icon-mark/ · Contract: https://design.edgecom.ai/contracts/icon-mark.json · Guardrails: https://design.edgecom.ai/design.md",
       "type": "registry:ui"
     },
     {

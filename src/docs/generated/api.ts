@@ -537,6 +537,24 @@ export const generatedApi: Record<string, GeneratedApi> = {
       }
     ]
   },
+  "icon-mark": {
+    "parts": [
+      "IconMark"
+    ],
+    "props": [
+      {
+        "part": "IconMark",
+        "name": "tone",
+        "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"slate\""
+      },
+      {
+        "part": "IconMark",
+        "name": "size",
+        "type": "\"sm\" | \"default\" | \"lg\"",
+        "default": "\"default\""
+      }
+    ]
+  },
   "field": {
     "parts": [
       "Field",
