@@ -254,12 +254,18 @@ function StepperItem({
 
   const isLoading = loading && currentIndex === stepIndex
 
+  // The last step does not stretch. The item knows its place from the steps it
+  // was given, not from sibling position — a Design canvas wraps every mounted
+  // item — and a className of flex-1 still overrides it for equal-width steps.
+  const isLast = stepIndex === steps.length - 1
+
   return (
     <StepItemContext.Provider value={{ step, index: stepIndex, state, isDisabled: disabled, isLoading }}>
       <div
         data-slot='stepper-item'
         className={cn(
-          'group/step flex flex-1 items-center justify-center group-data-[orientation=horizontal]/stepper-nav:flex-row group-data-[orientation=vertical]/stepper-nav:flex-col group-data-[orientation=vertical]/stepper-nav:items-start',
+          'group/step flex items-center justify-center group-data-[orientation=horizontal]/stepper-nav:flex-row group-data-[orientation=vertical]/stepper-nav:flex-col group-data-[orientation=vertical]/stepper-nav:items-start',
+          isLast ? 'flex-none' : 'flex-1',
           className
         )}
         data-state={state}
@@ -452,9 +458,7 @@ function StepperNav({ children, className }: React.ComponentProps<'nav'>) {
       data-state={stepper.current.id}
       data-orientation={orientation}
       className={cn(
-        // The last step does not stretch — read off the last child, and off an
-        // item inside a wrapper, since a Design canvas wraps every mounted item.
-        'group/stepper-nav inline-flex data-[orientation=horizontal]:w-full data-[orientation=horizontal]:flex-row data-[orientation=vertical]:flex-col [&>:last-child]:flex-none [&>:last-child>[data-slot=stepper-item]]:flex-none',
+        'group/stepper-nav inline-flex data-[orientation=horizontal]:w-full data-[orientation=horizontal]:flex-row data-[orientation=vertical]:flex-col',
         responsiveNavClasses,
         className
       )}
