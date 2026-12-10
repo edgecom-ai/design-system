@@ -498,7 +498,7 @@
     ]
   },
   "application-shell": {
-    "purpose": "The one page frame every client-portal screen renders inside — the icon-rail sidebar with the product navigation and the account menu, the top bar with the rail toggle, search, building switcher, the app's actions and the theme toggle, and the scrolling content area. Built from the registry's own primitives, so its active item, menus, tooltips and badges are the ones found everywhere else.",
+    "purpose": "The one page frame every client-portal screen renders inside — the icon-rail sidebar with the product navigation and the account menu, the top bar with the rail toggle, search, location switcher, the app's actions and the theme toggle, and the scrolling content area. Built from the registry's own primitives, so its active item, menus, tooltips and badges are the ones found everywhere else.",
     "useWhen": [
       "Any screen of the client portal — a page is its `children`.",
       "A design or prototype of a portal page: wrap the page in it so the frame is the real one, not an improvised sidebar."
@@ -536,7 +536,7 @@
       "Every icon-only control in `actions` carries an `aria-label` and a `tooltip`."
     ],
     "examples": [
-      "`<ApplicationShell nav={nav} activeItem=\"alarms\" user={{ name: \"Priya Sharma\", email: \"priya@example.com\" }} buildings={buildings} search>…page…</ApplicationShell>`"
+      "`<ApplicationShell nav={nav} activeItem=\"alarms\" user={{ name: \"Priya Sharma\", email: \"priya@example.com\" }} locations={locations} search>…page…</ApplicationShell>`"
     ],
     "antiPatterns": [
       "A hand-rolled sidebar plus header on one screen and the shell on another.",

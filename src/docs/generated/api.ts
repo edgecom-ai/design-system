@@ -1111,7 +1111,7 @@ export const generatedApi: Record<string, GeneratedApi> = {
       "ApplicationShellHeader",
       "ApplicationShellSearch",
       "ApplicationShellActions",
-      "ApplicationShellBuildingSwitcher",
+      "ApplicationShellLocationSwitcher",
       "ApplicationShellThemeToggle",
       "ApplicationShellContent"
     ],

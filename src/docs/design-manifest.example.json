@@ -16,13 +16,13 @@
     {
       "instanceId": "portal-shell",
       "component": "application-shell",
-      "label": "The portal frame every screen renders inside — navigation, account menu, building switcher; the page is its children",
+      "label": "The portal frame every screen renders inside — navigation, account menu, location switcher; the page is its children",
       "screen": "permissions",
       "parts": [
         "ApplicationShell",
         "ApplicationShellNav",
         "ApplicationShellUserMenu",
-        "ApplicationShellBuildingSwitcher",
+        "ApplicationShellLocationSwitcher",
         "ApplicationShellContent"
       ]
     },

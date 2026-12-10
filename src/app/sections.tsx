@@ -822,7 +822,7 @@ export const sections: Section[] = [
     label: "Application shell",
     group: "Blocks",
     description:
-      "The app's page frame — icon-rail sidebar with navigation and account menu, a viewport-bound top bar with the page's breadcrumb, search, building switcher and theme toggle, and the content area as the one scrollport — from data.",
+      "The app's page frame — icon-rail sidebar with navigation and account menu, a viewport-bound top bar with the page's breadcrumb, search, location switcher and theme toggle, and the content area as the one scrollport — from data.",
     install: "@edgecom/application-shell",
     hasVariants: true,
   },

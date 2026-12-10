@@ -23,6 +23,7 @@ import {
 import { cn } from "@/lib/utils"
 import {
   ApplicationShell,
+  type ApplicationShellLocation,
   type ApplicationShellNavItem,
 } from "@/components/ui/application-shell"
 import { Button } from "@/components/ui/button"
@@ -69,11 +70,18 @@ const footerNav: ApplicationShellNavItem[] = [
   { id: "settings", label: "Settings", icon: Settings },
 ]
 
-const buildings = [
-  "Harbourline Cold Storage",
-  "Kestrel Park Distribution Centre",
-  "Northgate Foods Plant",
-  "Meridian Tower",
+// More than eight, so the switcher's list scrolls and its search earns its place.
+const locations: ApplicationShellLocation[] = [
+  { id: "harbourline", name: "Harbourline Cold Storage", meta: "Port Avery" },
+  { id: "kestrel-park", name: "Kestrel Park Distribution Centre", meta: "Wrenfield" },
+  { id: "northgate", name: "Northgate Foods Plant", meta: "Elmsworth" },
+  { id: "meridian", name: "Meridian Tower", meta: "Port Avery" },
+  { id: "bramble-hill", name: "Bramble Hill Warehouse", meta: "Wrenfield" },
+  { id: "cedar-row", name: "Cedar Row Offices", meta: "Thistledown" },
+  { id: "foxglove", name: "Foxglove Bakery", meta: "Elmsworth" },
+  { id: "larkspur", name: "Larkspur Arena", meta: "Thistledown" },
+  { id: "old-mill", name: "Old Mill Brewery", meta: "Port Avery" },
+  { id: "silverbirch", name: "Silverbirch Campus", meta: "Wrenfield" },
 ]
 
 const stats = [
@@ -84,7 +92,7 @@ const stats = [
 
 /**
  * The portal shell as an app uses it: the `application-shell` primitive fed
- * with the portal's navigation, the signed-in user, the building list and the
+ * with the portal's navigation, the signed-in user, the location list and the
  * app's own top-bar action (notifications), around a page of content.
  *
  * `className` lets the docs preview embed what is otherwise a full-viewport
@@ -92,7 +100,8 @@ const stats = [
  */
 export function ApplicationShellDemo({ className }: { className?: string }) {
   const [active, setActive] = React.useState("monitoring-electricity")
-  const [building, setBuilding] = React.useState(buildings[0])
+  const [locationId, setLocationId] = React.useState(locations[0].id)
+  const current = locations.find((l) => l.id === locationId) ?? locations[0]
 
   return (
     <ApplicationShell
@@ -113,9 +122,9 @@ export function ApplicationShellDemo({ className }: { className?: string }) {
           </DropdownMenuItem>
         </>
       }
-      buildings={buildings}
-      building={building}
-      onBuildingChange={setBuilding}
+      locations={locations}
+      location={locationId}
+      onLocationChange={setLocationId}
       // The breadcrumb lives in the top bar; the page
       // below starts at its H1.
       heading={
@@ -152,7 +161,7 @@ export function ApplicationShellDemo({ className }: { className?: string }) {
     >
       <div className="flex flex-col gap-1">
         <h1 className="text-heading">Portfolio overview</h1>
-        <p className="text-body text-muted-foreground">{building} · 14 metered sites</p>
+        <p className="text-body text-muted-foreground">{current.name} · 14 meters</p>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {stats.map((s) => (
