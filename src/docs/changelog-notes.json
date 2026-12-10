@@ -5,10 +5,14 @@
   "//rewrite": "sha -> a better headline than the commit subject, for entries worth reading closely.",
   "rewrite": {
     "3b2633a": "Serve the docs from the design.edgecom.ai root — the /design-system base path is gone",
-    "bc54269": "Replace the Create Next App boilerplate in the README"
+    "bc54269": "Replace the Create Next App boilerplate in the README",
+    "48a8143": "Paint the content area muted, so the cards on a page stand off it"
   },
   "//releases": "Release key (git tag, or the YYYY-MM-DD date while the repo is untagged, or \"unreleased\") -> a title and a lead-in paragraph for that release.",
   "releases": {
+    "v3.1.0": {
+      "summary": "Version 3.1 keeps the V3 number, but two changes break an existing install. An outline ToggleGroup with no spacing prop now renders connected; pass layout=\"spaced\" to keep the frame. The application shell's building switcher is now a location switcher: buildings, building and onBuildingChange become locations ({ id, name, meta? }), location (an id) and onLocationChange, and ApplicationShellBuildingSwitcher becomes ApplicationShellLocationSwitcher. The new switcher searches its list, still names a single location, holds its place while loading and moves into the rail on a phone, and the shell is bound to the viewport with the page's breadcrumb in its top bar. New in this release: identity colours and the icon mark that draws them, a radial gauge, the scroll rail, pinned table columns and header fills, a surface variant for fields and toggles on the muted page body, five chart tokens behind every plot with one standard chart header, and a label colour for every solid status fill. Dialogs stay inside the screen and wrap long text on phones, quiet controls show their hover on a muted panel in both themes, and the calendar, multi-select, stepper, alert and field get fixes. The design system also publishes as a Claude Design System artifact."
+    },
     "v3.0.0": {
       "summary": "Version 3 takes its number from the design system's name, Edgecom Energy Design System V3; no change in it breaks an existing install. A left or right sheet is full width on a phone, as the design language specifies. The design-manifest validator reports a data-instance on a layout element once and says how an element built in code carries one, as the design-project README now teaches. Emphasis inside body text is font-medium. The docs site drops dependencies and code nothing used, and the filled-icon toggle demo draws lucide's heart."
     },
