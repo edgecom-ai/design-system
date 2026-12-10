@@ -360,17 +360,17 @@ export const curatedApi: Record<string, CuratedApi> = {
   },
   "application-shell": {
     summary:
-      "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, building switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, input-group, avatar and button.",
+      "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, location switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, popover, input-group, badge, avatar and button.",
     parts: {
-      ApplicationShell: "The whole frame, bound to the viewport (h-svh) so the top bar stays and the content area is the one scrollport. Pass nav, activeItem, user, buildings, the page's breadcrumb as heading, and the page as children; the parts below are what it composes, exported for a custom header or footer.",
-      ApplicationShellSidebar: "The rail: logo header (mark only when collapsed) above whatever navigation and footer are passed as children.",
+      ApplicationShell: "The whole frame, bound to the viewport (h-svh) so the top bar stays and the content area is the one scrollport. Pass nav, activeItem, user, locations, the page's breadcrumb as heading, and the page as children; the parts below are what it composes, exported for a custom header or footer.",
+      ApplicationShellSidebar: "The rail: logo header (mark only when collapsed) above whatever navigation and footer are passed as children. headerContent sits under the logo, hidden on the collapsed rail; the shell puts the location switcher there on a phone.",
       ApplicationShellNav: "One navigation group from items — pass nav as an array of groups to draw a separator between them. An item with sub-items renders as a collapsible submenu that becomes a hover flyout on the collapsed rail; sub-items carry icons too. `bare` drops the group padding, for the footer.",
       ApplicationShellSidebarFooter: "The bottom of the rail — footer navigation (Settings) and the account menu.",
       ApplicationShellUserMenu: "The signed-in user, docked bottom-left, opening a dropdown-menu with the app's account items as children.",
       ApplicationShellHeader: "The top bar: the sidebar trigger, the heading slot beside it — the page's breadcrumb, which the page itself does not repeat — then search and the actions cluster.",
       ApplicationShellSearch: "Global search in the top bar — an input-group with a leading icon, hidden on phones.",
       ApplicationShellActions: "The right-hand cluster of the top bar; the app's own icon buttons go here, before the theme toggle.",
-      ApplicationShellBuildingSwitcher: "A labelled outline button opening a radio dropdown-menu of buildings.",
+      ApplicationShellLocationSwitcher: "An outline pill naming the location in focus. Several locations open a popover with a heading, a search field and the rows, with the current row on the selected fill and no tick. One location is a pill that does not open, and pending shows a skeleton in its place.",
       ApplicationShellThemeToggle: "A ghost icon button that flips .dark on <html>.",
       ApplicationShellContent: "The frame's one scrollport beside the rail, on muted. It already pads the page (p-4, md:p-6): a page adds no padding and no max-width of its own.",
     },

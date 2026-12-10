@@ -253,7 +253,7 @@ https://design.edgecom.ai/design.md. It is required, not advisory.
 ## Presenting a design
 
 - **A portal page renders inside \`ApplicationShell\`** — pass \`nav\`, \`activeItem\`, \`user\` and
-  \`buildings\`, and the page as its children. Never hand-build a sidebar and top bar from
+  \`locations\`, and the page as its children. Never hand-build a sidebar and top bar from
   \`Sidebar*\` parts; every portal screen shares one frame.
 - **One screen per design file, responsive.** The phone layout is the same file at a phone
   width (preview width 390), never a phone frame drawn beside the desktop on one canvas.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://design.edgecom.ai/schemas/contracts.schema.json",
   "version": "v3.0.0",
-  "digest": "514b98687a804c08",
+  "digest": "8a8098934f4c9db3",
   "sources": [
     "src/components/ui/*.tsx",
     "src/app/sections.tsx",
@@ -15,7 +15,7 @@
     "withVariants": 35,
     "withBaseUi": 26,
     "undocumented": 1,
-    "tokenReferences": 557
+    "tokenReferences": 563
   },
   "contracts": [
     {
@@ -470,8 +470,8 @@
       "install": "pnpm dlx shadcn@latest add edgecom-ai/design-system/application-shell",
       "docs": "https://design.edgecom.ai/blocks/application-shell/",
       "source": "src/components/ui/application-shell.tsx",
-      "summary": "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, building switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, input-group, avatar and button.",
-      "purpose": "The one page frame every client-portal screen renders inside — the icon-rail sidebar with the product navigation and the account menu, the top bar with the rail toggle, search, building switcher, the app's actions and the theme toggle, and the scrolling content area. Built from the registry's own primitives, so its active item, menus, tooltips and badges are the ones found everywhere else.",
+      "summary": "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, location switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, popover, input-group, badge, avatar and button.",
+      "purpose": "The one page frame every client-portal screen renders inside — the icon-rail sidebar with the product navigation and the account menu, the top bar with the rail toggle, search, location switcher, the app's actions and the theme toggle, and the scrolling content area. Built from the registry's own primitives, so its active item, menus, tooltips and badges are the ones found everywhere else.",
       "useWhen": [
         "Any screen of the client portal — a page is its `children`.",
         "A design or prototype of a portal page: wrap the page in it so the frame is the real one, not an improvised sidebar."
@@ -484,11 +484,11 @@
       "parts": [
         {
           "name": "ApplicationShell",
-          "description": "The whole frame, bound to the viewport (h-svh) so the top bar stays and the content area is the one scrollport. Pass nav, activeItem, user, buildings, the page's breadcrumb as heading, and the page as children; the parts below are what it composes, exported for a custom header or footer."
+          "description": "The whole frame, bound to the viewport (h-svh) so the top bar stays and the content area is the one scrollport. Pass nav, activeItem, user, locations, the page's breadcrumb as heading, and the page as children; the parts below are what it composes, exported for a custom header or footer."
         },
         {
           "name": "ApplicationShellSidebar",
-          "description": "The rail: logo header (mark only when collapsed) above whatever navigation and footer are passed as children."
+          "description": "The rail: logo header (mark only when collapsed) above whatever navigation and footer are passed as children. headerContent sits under the logo, hidden on the collapsed rail; the shell puts the location switcher there on a phone."
         },
         {
           "name": "ApplicationShellNav",
@@ -515,8 +515,8 @@
           "description": "The right-hand cluster of the top bar; the app's own icon buttons go here, before the theme toggle."
         },
         {
-          "name": "ApplicationShellBuildingSwitcher",
-          "description": "A labelled outline button opening a radio dropdown-menu of buildings."
+          "name": "ApplicationShellLocationSwitcher",
+          "description": "An outline pill naming the location in focus. Several locations open a popover with a heading, a search field and the rows, with the current row on the selected fill and no tick. One location is a pill that does not open, and pending shows a skeleton in its place."
         },
         {
           "name": "ApplicationShellThemeToggle",
@@ -530,13 +530,21 @@
       "props": [],
       "variants": [],
       "states": [
-        "group-data-[collapsible=icon]"
+        "aria-expanded",
+        "empty",
+        "focus-visible",
+        "group-data-[collapsible=icon]",
+        "hover"
       ],
       "responsive": [
         "md",
         "sm"
       ],
       "tokens": [
+        {
+          "id": "accent",
+          "family": "neutral"
+        },
         {
           "id": "background",
           "family": "surface"
@@ -550,11 +558,27 @@
           "family": "neutral"
         },
         {
+          "id": "ghost-hover",
+          "family": "interaction"
+        },
+        {
           "id": "muted",
           "family": "neutral"
         },
         {
           "id": "muted-foreground",
+          "family": "neutral"
+        },
+        {
+          "id": "radius-4xl",
+          "family": "radius"
+        },
+        {
+          "id": "radius-md",
+          "family": "radius"
+        },
+        {
+          "id": "ring",
           "family": "neutral"
         },
         {
@@ -564,6 +588,10 @@
         {
           "id": "sidebar-foreground",
           "family": "sidebar"
+        },
+        {
+          "id": "text-body",
+          "family": "typography"
         },
         {
           "id": "text-body-sm",
@@ -610,7 +638,7 @@
         ]
       },
       "examples": [
-        "`<ApplicationShell nav={nav} activeItem=\"alarms\" user={{ name: \"Priya Sharma\", email: \"priya@example.com\" }} buildings={buildings} search>…page…</ApplicationShell>`"
+        "`<ApplicationShell nav={nav} activeItem=\"alarms\" user={{ name: \"Priya Sharma\", email: \"priya@example.com\" }} locations={locations} search>…page…</ApplicationShell>`"
       ],
       "antiPatterns": [
         "A hand-rolled sidebar plus header on one screen and the shell on another.",

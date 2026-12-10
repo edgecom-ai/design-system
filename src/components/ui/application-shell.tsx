@@ -2,30 +2,38 @@
 
 import * as React from "react"
 import {
-  Building2,
+  ChevronDown,
   ChevronRight,
   ChevronsUpDown,
+  MapPin,
   Moon,
   Search,
   Sun,
+  X,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/ui/logo"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   InputGroup,
   InputGroupAddon,
+  InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -47,19 +55,20 @@ import {
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar"
 
 /**
  * The Edgecom portal shell — the one page frame every client-portal screen
  * renders inside: a collapsible icon-rail `sidebar` with the logo, the product
  * navigation and the account menu; a top bar with the rail toggle, search, the
- * building switcher, the app's own actions and the theme toggle; and the
+ * location switcher, the app's own actions and the theme toggle; and the
  * scrolling content area. It is composed from the registry's own primitives,
  * so an active item, a menu, a tooltip or a badge inside it is the same one
  * found everywhere else.
  *
  * `ApplicationShell` is the whole frame from data — pass `nav`, `activeItem`,
- * `user`, `buildings` and the page as children. The parts it is built from are
+ * `user`, `locations` and the page as children. The parts it is built from are
  * exported too, for an app that needs a different header cluster or a second
  * navigation group.
  *
@@ -96,6 +105,14 @@ type ApplicationShellUser = {
   initials?: string
 }
 
+type ApplicationShellLocation = {
+  /** Stable id; `location` and `onLocationChange` speak in it. */
+  id: string
+  name: string
+  /** A second label at the end of the row, such as the city. Search matches it too. */
+  meta?: string
+}
+
 type NavLinkProps = {
   /**
    * Render a navigation item with the app's router — `(item) => <Link to={item.href} />`.
@@ -127,6 +144,19 @@ function initialsOf(name: string) {
     .join("")
 }
 
+// Shows its children on one side of the phone breakpoint only. The sidebar
+// already tracks that breakpoint, so this reads it instead of measuring again.
+function ShellBreakpoint({
+  phone,
+  children,
+}: {
+  phone: boolean
+  children: React.ReactNode
+}) {
+  const { isMobile } = useSidebar()
+  return isMobile === phone ? <>{children}</> : null
+}
+
 function useNavRender(item: ApplicationShellNavLeaf) {
   const { renderLink, onNavigate } = React.useContext(ApplicationShellContext)
   // The element is a render template: useRender merges the menu button's
@@ -153,9 +183,10 @@ function ApplicationShell({
   onNavigate,
   user,
   userMenu,
-  buildings,
-  building,
-  onBuildingChange,
+  locations,
+  location,
+  onLocationChange,
+  locationsPending = false,
   heading,
   search = false,
   actions,
@@ -179,10 +210,17 @@ function ApplicationShell({
     user?: ApplicationShellUser
     /** Items for the account menu — `DropdownMenuItem`s — under the user's name. */
     userMenu?: React.ReactNode
-    /** Buildings the user can switch between; renders the switcher in the top bar. */
-    buildings?: string[]
-    building?: string
-    onBuildingChange?: (building: string) => void
+    /**
+     * The locations the user can switch between. Renders the location switcher
+     * in the top bar, which moves into the rail on a phone. One location is
+     * still named, but it cannot be opened.
+     */
+    locations?: ApplicationShellLocation[]
+    /** The id of the location in focus. Defaults to the first. */
+    location?: string
+    onLocationChange?: (id: string) => void
+    /** The locations are still loading: a skeleton keeps the switcher's place until they arrive. */
+    locationsPending?: boolean
     /** What the top bar says after the rail toggle — the page's breadcrumb. */
     heading?: React.ReactNode
     /** Show the global search field in the top bar. */
@@ -202,6 +240,16 @@ function ApplicationShell({
     () => ({ renderLink, onNavigate, activeItem }),
     [renderLink, onNavigate, activeItem]
   )
+  const hasLocations = locationsPending || Boolean(locations?.length)
+  const locationSwitcher = (props: { align: "start" | "end"; className?: string }) => (
+    <ApplicationShellLocationSwitcher
+      locations={locations ?? []}
+      value={location}
+      onValueChange={onLocationChange}
+      pending={locationsPending}
+      {...props}
+    />
+  )
   return (
     <ApplicationShellContext.Provider value={ctx}>
       <SidebarProvider
@@ -213,7 +261,16 @@ function ApplicationShell({
         className={cn("h-svh overflow-hidden", className)}
         {...props}
       >
-        <ApplicationShellSidebar collapsible={collapsible}>
+        <ApplicationShellSidebar
+          collapsible={collapsible}
+          // A phone's top bar has room for the breadcrumb alone, so the
+          // switcher moves into the rail, under the logo.
+          headerContent={
+            hasLocations ? (
+              <ShellBreakpoint phone>{locationSwitcher({ align: "start" })}</ShellBreakpoint>
+            ) : null
+          }
+        >
           {(isGrouped(nav) ? nav : [nav]).map((group, i) => (
             <React.Fragment key={i}>
               {i > 0 ? <SidebarSeparator /> : null}
@@ -231,12 +288,11 @@ function ApplicationShell({
               <ApplicationShellSearch {...(typeof search === "object" ? search : {})} />
             ) : null}
             <ApplicationShellActions>
-              {buildings?.length ? (
-                <ApplicationShellBuildingSwitcher
-                  buildings={buildings}
-                  value={building}
-                  onValueChange={onBuildingChange}
-                />
+              {hasLocations ? (
+                <ShellBreakpoint phone={false}>
+                  {/* The cluster's icon buttons sit close; the switcher stands apart from them. */}
+                  {locationSwitcher({ align: "end", className: "mr-2" })}
+                </ShellBreakpoint>
               ) : null}
               {actions}
               {themeToggle ? <ApplicationShellThemeToggle /> : null}
@@ -258,8 +314,15 @@ function ApplicationShellSidebar({
   className,
   children,
   collapsible = "icon",
+  headerContent,
   ...props
-}: React.ComponentProps<typeof Sidebar>) {
+}: React.ComponentProps<typeof Sidebar> & {
+  /**
+   * Under the logo, in the rail's header. The shell puts the location switcher
+   * here on a phone. Hidden while the rail is collapsed to icons.
+   */
+  headerContent?: React.ReactNode
+}) {
   return (
     <Sidebar
       data-part="application-shell-sidebar"
@@ -275,6 +338,15 @@ function ApplicationShellSidebar({
             className="hidden h-6 w-auto group-data-[collapsible=icon]:inline-flex"
           />
         </div>
+        {headerContent != null ? (
+          // `empty:hidden` drops the slot's gap when its content renders nothing.
+          <div
+            data-slot="application-shell-sidebar-header-content"
+            className="flex min-w-0 flex-col items-start gap-2 px-1 empty:hidden group-data-[collapsible=icon]:hidden *:max-w-full"
+          >
+            {headerContent}
+          </div>
+        ) : null}
       </SidebarHeader>
       <SidebarContent>{children}</SidebarContent>
     </Sidebar>
@@ -573,49 +645,194 @@ function ApplicationShellActions({ className, ...props }: React.ComponentProps<"
   )
 }
 
-/** Switch the building (site) the portal is showing. */
-function ApplicationShellBuildingSwitcher({
-  buildings,
+/**
+ * Switch the location every screen reads. The trigger is an outline pill with
+ * the location's name. With several locations it opens a popover: a heading,
+ * a search field that filters the list already loaded, and the rows. Choosing
+ * a row closes it. With one location the pill still names it but does not
+ * open, since there is nothing to choose. While the locations load, a skeleton
+ * the pill's size keeps its place.
+ */
+function ApplicationShellLocationSwitcher({
+  locations,
   value,
   onValueChange,
-  label = "Switch building",
+  pending = false,
+  label = "Switch location",
+  searchPlaceholder = "Search locations",
+  emptyMessage = "No location matches your search.",
+  clearSearchLabel = "Clear search",
+  align = "end",
+  className,
 }: {
-  buildings: string[]
+  locations: ApplicationShellLocation[]
+  /** The id of the location in focus. Defaults to the first. */
   value?: string
-  onValueChange?: (building: string) => void
+  onValueChange?: (id: string) => void
+  /** The locations are still loading. Shows the skeleton. */
+  pending?: boolean
+  /** The popover's heading. The trigger's accessible name begins with it. */
   label?: string
+  searchPlaceholder?: string
+  /** Shown in place of the rows when the search matches nothing. */
+  emptyMessage?: string
+  /** The accessible name of the button that clears the search. */
+  clearSearchLabel?: string
+  align?: React.ComponentProps<typeof PopoverContent>["align"]
+  /** On whichever element renders: the pill, the trigger or the skeleton. */
+  className?: string
 }) {
-  const [internal, setInternal] = React.useState(buildings[0])
-  const current = value ?? internal
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        data-part="application-shell-building-switcher"
-        render={
-          <Button variant="outline" size="sm" className="max-w-52 gap-2">
-            <Building2 className="size-4 shrink-0" />
-            <span className="truncate">{current}</span>
-            <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />
-          </Button>
-        }
+  const [internal, setInternal] = React.useState<string>()
+  const [open, setOpen] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const searchRef = React.useRef<HTMLInputElement>(null)
+
+  if (pending) {
+    return (
+      <Skeleton
+        data-part="application-shell-location-switcher"
+        className={cn("h-6 w-28 rounded-4xl", className)}
       />
-      <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup
-          value={current}
-          onValueChange={(v) => {
-            setInternal(v as string)
-            onValueChange?.(v as string)
-          }}
+    )
+  }
+
+  const current =
+    locations.find((l) => l.id === (value ?? internal)) ?? locations[0]
+  if (!current) return null
+
+  const pill = "h-6 max-w-64 pl-2.5"
+
+  if (locations.length === 1) {
+    return (
+      <Badge
+        data-part="application-shell-location-switcher"
+        variant="outline"
+        className={cn(pill, "pr-2.5", className)}
+      >
+        <MapPin className="text-muted-foreground" />
+        <span className="min-w-0 truncate">{current.name}</span>
+      </Badge>
+    )
+  }
+
+  const needle = query.trim().toLowerCase()
+  const matches = needle
+    ? locations.filter((l) =>
+        [l.name, l.meta].some((text) => text?.toLowerCase().includes(needle))
+      )
+    : locations
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        // A fresh search on every open, so a filter from last time never hides
+        // the location in focus.
+        if (next) setQuery("")
+        setOpen(next)
+      }}
+    >
+      <PopoverTrigger
+        data-part="application-shell-location-switcher"
+        aria-label={`${label}: ${current.name}`}
+        render={
+          <Badge
+            variant="outline"
+            // eslint-disable-next-line jsx-a11y/control-has-associated-label -- render template; the label is the trigger's content and aria-label
+            render={<button type="button" />}
+            className={cn(
+              pill,
+              "pr-1.5 hover:bg-ghost-hover aria-expanded:bg-ghost-hover",
+              className
+            )}
+          />
+        }
+      >
+        <MapPin className="text-muted-foreground" />
+        <span className="min-w-0 truncate">{current.name}</span>
+        <ChevronDown className="text-muted-foreground" />
+      </PopoverTrigger>
+      <PopoverContent
+        align={align}
+        aria-label={label}
+        className="flex w-72 flex-col p-2"
+      >
+        <p
+          data-slot="application-shell-location-switcher-heading"
+          className="px-2 py-1.5 text-caption text-muted-foreground"
         >
-          <DropdownMenuLabel>{label}</DropdownMenuLabel>
-          {buildings.map((b) => (
-            <DropdownMenuRadioItem key={b} value={b}>
-              {b}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          {label}
+        </p>
+        <InputGroup className="mb-2">
+          <InputGroupAddon>
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
+            ref={searchRef}
+            aria-label={searchPlaceholder}
+            placeholder={searchPlaceholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query ? (
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton
+                size="icon-xs"
+                aria-label={clearSearchLabel}
+                onClick={() => {
+                  setQuery("")
+                  searchRef.current?.focus()
+                }}
+              >
+                <X />
+              </InputGroupButton>
+            </InputGroupAddon>
+          ) : null}
+        </InputGroup>
+        {matches.length ? (
+          // Eight rows show before the list scrolls.
+          <div
+            data-slot="application-shell-location-list"
+            className="flex max-h-68 flex-col gap-0.5 overflow-y-auto overscroll-contain"
+          >
+            {matches.map((l) => {
+              const selected = l.id === current.id
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  data-slot="application-shell-location-option"
+                  aria-current={selected ? "true" : undefined}
+                  onClick={() => {
+                    setInternal(l.id)
+                    onValueChange?.(l.id)
+                    setOpen(false)
+                  }}
+                  // No tick on the current row. The trigger names it, and its
+                  // fill is the selected one (`accent`), which a hovered row's
+                  // neutral step never matches.
+                  className={cn(
+                    "flex w-full shrink-0 items-center justify-between gap-3 rounded-md px-2 py-1.5 text-left text-body-sm text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                    selected ? "bg-accent" : "hover:bg-ghost-hover"
+                  )}
+                >
+                  <span className="min-w-0 truncate">{l.name}</span>
+                  {l.meta ? (
+                    <span className="shrink-0 text-caption whitespace-nowrap text-muted-foreground">
+                      {l.meta}
+                    </span>
+                  ) : null}
+                </button>
+              )
+            })}
+          </div>
+        ) : (
+          <p className="px-2 py-4 text-center text-body text-muted-foreground">
+            {emptyMessage}
+          </p>
+        )}
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -676,8 +893,13 @@ export {
   ApplicationShellHeader,
   ApplicationShellSearch,
   ApplicationShellActions,
-  ApplicationShellBuildingSwitcher,
+  ApplicationShellLocationSwitcher,
   ApplicationShellThemeToggle,
   ApplicationShellContent,
 }
-export type { ApplicationShellNavItem, ApplicationShellNavLeaf, ApplicationShellUser }
+export type {
+  ApplicationShellLocation,
+  ApplicationShellNavItem,
+  ApplicationShellNavLeaf,
+  ApplicationShellUser,
+}

@@ -3,22 +3,26 @@
 // toggle reads.
 import {
   ApplicationShellActions,
-  ApplicationShellBuildingSwitcher,
+  ApplicationShellLocationSwitcher,
   ApplicationShellHeader,
   ApplicationShellSearch,
   ApplicationShellThemeToggle,
 } from "@/components/ui/application-shell"
 import { SidebarProvider } from "@/components/ui/sidebar"
 
-const buildings = ["Harbourline Cold Storage", "Kestrel Park Distribution Centre", "Meridian Tower"]
+const locations = [
+  { id: "harbourline", name: "Harbourline Cold Storage" },
+  { id: "kestrel-park", name: "Kestrel Park Distribution Centre" },
+  { id: "meridian", name: "Meridian Tower" },
+]
 
-export function WithBuildingSwitcher() {
+export function WithLocationSwitcher() {
   return (
     <SidebarProvider className="min-h-0 w-full rounded-xl border border-border">
       <ApplicationShellHeader className="w-full rounded-xl">
         <span className="text-body-sm text-muted-foreground">Portfolio overview</span>
         <ApplicationShellActions>
-          <ApplicationShellBuildingSwitcher buildings={buildings} />
+          <ApplicationShellLocationSwitcher locations={locations} className="mr-2" />
           <ApplicationShellThemeToggle />
         </ApplicationShellActions>
       </ApplicationShellHeader>

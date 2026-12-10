@@ -65,7 +65,7 @@
       "name": "application-shell",
       "type": "registry:ui",
       "title": "Application Shell",
-      "description": "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, building switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, input-group, avatar and button.",
+      "description": "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, location switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, popover, input-group, badge, avatar and button.",
       "docs": "Docs: https://design.edgecom.ai/blocks/application-shell/ · Contract: https://design.edgecom.ai/contracts/application-shell.json · Guardrails: https://design.edgecom.ai/design.md",
       "dependencies": [
         "lucide-react@^1.23.0"
@@ -73,11 +73,14 @@
       "registryDependencies": [
         "edgecom-ai/design-system/theme",
         "edgecom-ai/design-system/avatar",
+        "edgecom-ai/design-system/badge",
         "edgecom-ai/design-system/button",
         "edgecom-ai/design-system/dropdown-menu",
         "edgecom-ai/design-system/input-group",
         "edgecom-ai/design-system/logo",
-        "edgecom-ai/design-system/sidebar"
+        "edgecom-ai/design-system/popover",
+        "edgecom-ai/design-system/sidebar",
+        "edgecom-ai/design-system/skeleton"
       ],
       "files": [
         {

@@ -1,6 +1,6 @@
 {
   "version": "v3.0.0",
-  "digest": "514b98687a804c08",
+  "digest": "8a8098934f4c9db3",
   "contracts": "https://design.edgecom.ai/contracts.json",
   "docs": "https://design.edgecom.ai/design.md",
   "guide": "https://design.edgecom.ai/agents.md",
@@ -10,7 +10,7 @@
     "withVariants": 35,
     "withBaseUi": 26,
     "undocumented": 1,
-    "tokenReferences": 557
+    "tokenReferences": 563
   },
   "components": [
     {
@@ -126,8 +126,8 @@
       "id": "application-shell",
       "label": "Application shell",
       "aliases": [],
-      "summary": "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, building switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, input-group, avatar and button.",
-      "purpose": "The one page frame every client-portal screen renders inside — the icon-rail sidebar with the product navigation and the account menu, the top bar with the rail toggle, search, building switcher, the app's actions and the theme toggle, and the scrolling content area. Built from the registry's own primitives, so its active item, menus, tooltips and badges are the ones found everywhere else.",
+      "summary": "The portal page frame from data — a collapsible icon-rail sidebar with the logo, navigation and account menu, a top bar with the rail toggle, search, location switcher, app actions and theme toggle, and the scrolling content area — composed from the registry's sidebar, dropdown-menu, popover, input-group, badge, avatar and button.",
+      "purpose": "The one page frame every client-portal screen renders inside — the icon-rail sidebar with the product navigation and the account menu, the top bar with the rail toggle, search, location switcher, the app's actions and the theme toggle, and the scrolling content area. Built from the registry's own primitives, so its active item, menus, tooltips and badges are the ones found everywhere else.",
       "useWhen": [
         "Any screen of the client portal — a page is its `children`.",
         "A design or prototype of a portal page: wrap the page in it so the frame is the real one, not an improvised sidebar."
@@ -146,7 +146,7 @@
         "ApplicationShellHeader",
         "ApplicationShellSearch",
         "ApplicationShellActions",
-        "ApplicationShellBuildingSwitcher",
+        "ApplicationShellLocationSwitcher",
         "ApplicationShellThemeToggle",
         "ApplicationShellContent"
       ],
