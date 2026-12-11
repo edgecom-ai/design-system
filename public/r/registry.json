@@ -168,7 +168,7 @@
           "animate-skeleton-shimmer": "skeleton-shimmer 1.8s ease-in-out infinite"
         },
         "light": {
-          "edgecom-theme": "\"v3.1.0 f2b6342faf2b9510\"",
+          "edgecom-theme": "\"v3.1.0 e0bc06559cf3ab8d\"",
           "font-sans": "ui-sans-serif, -apple-system, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
           "font-mono": "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
           "font-heading": "var(--font-sans)",
@@ -538,6 +538,7 @@
         "edgecom-ai/design-system/avatar",
         "edgecom-ai/design-system/badge",
         "edgecom-ai/design-system/button",
+        "edgecom-ai/design-system/collapsible",
         "edgecom-ai/design-system/dropdown-menu",
         "edgecom-ai/design-system/input-group",
         "edgecom-ai/design-system/logo",

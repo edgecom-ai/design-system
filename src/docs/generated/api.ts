@@ -1106,6 +1106,7 @@ export const generatedApi: Record<string, GeneratedApi> = {
       "ApplicationShell",
       "ApplicationShellSidebar",
       "ApplicationShellNav",
+      "ApplicationShellNavSection",
       "ApplicationShellSidebarFooter",
       "ApplicationShellUserMenu",
       "ApplicationShellHeader",

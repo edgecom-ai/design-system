@@ -25,6 +25,11 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import {
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -49,6 +54,7 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarMenuSubmenu,
@@ -89,11 +95,34 @@ type ApplicationShellNavLeaf = {
   icon?: React.ComponentType<{ className?: string }>
 }
 
+// A page below the first level. `items` is typed away, so nesting a fourth
+// level is a type error rather than data the rail would drop.
+type NavPage = ApplicationShellNavLeaf & { items?: never }
+
+/**
+ * A second-level item that holds pages of its own: the third level, and the
+ * deepest the rail goes. It opens and closes its pages and is never a page
+ * itself, so it takes no `href`.
+ */
+type ApplicationShellNavSection = {
+  /** Stable id. */
+  id: string
+  label: string
+  icon?: React.ComponentType<{ className?: string }>
+  /** A section opens and closes; it does not navigate. */
+  href?: never
+  /** Its pages, in order. Pages only: a fourth level is a type error. */
+  items: NavPage[]
+}
+
 type ApplicationShellNavItem = ApplicationShellNavLeaf & {
   /** A count or short tag shown at the row's end while the rail is expanded. */
   badge?: React.ReactNode
-  /** Sub-pages; the item becomes a collapsible submenu (a hover flyout when the rail is collapsed). */
-  items?: ApplicationShellNavLeaf[]
+  /**
+   * Sub-pages; the item becomes a collapsible submenu (a hover flyout when the
+   * rail is collapsed). A sub-item with `items` of its own is a section.
+   */
+  items?: (NavPage | ApplicationShellNavSection)[]
 }
 
 type ApplicationShellUser = {
@@ -134,6 +163,14 @@ const ApplicationShellContext = React.createContext<
 const isGrouped = (
   nav: ApplicationShellNavItem[] | ApplicationShellNavItem[][]
 ): nav is ApplicationShellNavItem[][] => Array.isArray(nav[0])
+
+// A section with no pages has nothing to open, so it draws as a page row.
+const isSection = (
+  item: NavPage | ApplicationShellNavSection
+): item is ApplicationShellNavSection => Boolean(item.items?.length)
+
+const sectionHolds = (section: ApplicationShellNavSection, id: string | undefined) =>
+  id != null && (section.id === id || section.items.some((page) => page.id === id))
 
 function initialsOf(name: string) {
   return name
@@ -367,9 +404,10 @@ function ApplicationShellSidebar({
 }
 
 /**
- * One navigation group. Items with `items` render as submenus. `bare` drops
- * the group's own padding — for the footer, whose `SidebarFooter` already pads,
- * so its rows line up with the main navigation on the collapsed rail.
+ * One navigation group. Items with `items` render as submenus, and a sub-item
+ * with `items` of its own as an `ApplicationShellNavSection`. `bare` drops the
+ * group's own padding — for the footer, whose `SidebarFooter` already pads, so
+ * its rows line up with the main navigation on the collapsed rail.
  */
 function ApplicationShellNav({
   items,
@@ -425,9 +463,30 @@ function ApplicationShellNavSubmenu({ item }: { item: ApplicationShellNavItem })
   const { activeItem } = React.useContext(ApplicationShellContext)
   const { render, onClick } = useNavRender(item)
   const Icon = item.icon
-  const childActive = item.items?.some((s) => s.id === activeItem) ?? false
+  const childActive =
+    item.items?.some(
+      (s) => s.id === activeItem || (isSection(s) && sectionHolds(s, activeItem))
+    ) ?? false
   const isActive = activeItem === item.id || childActive
   const [open, setOpen] = React.useState(isActive)
+  // Which sections are open lives here rather than in each section: folding
+  // the product unmounts its panel, and collapsing the rail swaps it for the
+  // flyout, and the user's choice has to outlast both.
+  const [openSections, setOpenSections] = React.useState<ReadonlySet<string>>(
+    () =>
+      new Set(
+        item.items
+          ?.filter((s) => isSection(s) && sectionHolds(s, activeItem))
+          .map((s) => s.id)
+      )
+  )
+  const setSectionOpen = (id: string, next: boolean) =>
+    setOpenSections((prev) => {
+      const set = new Set(prev)
+      if (next) set.add(id)
+      else set.delete(id)
+      return set
+    })
   return (
     <SidebarMenuItem>
       <SidebarMenuSubmenu
@@ -450,11 +509,121 @@ function ApplicationShellNavSubmenu({ item }: { item: ApplicationShellNavItem })
           </SidebarMenuButton>
         }
       >
-        {item.items?.map((sub) => (
-          <ApplicationShellNavSubItem key={sub.id} item={sub} />
-        ))}
+        {item.items?.map((sub) =>
+          isSection(sub) ? (
+            <ApplicationShellNavSection
+              key={sub.id}
+              item={sub}
+              open={openSections.has(sub.id)}
+              onOpenChange={(next) => setSectionOpen(sub.id, next)}
+            />
+          ) : (
+            <ApplicationShellNavSubItem key={sub.id} item={sub} />
+          )
+        )}
       </SidebarMenuSubmenu>
     </SidebarMenuItem>
+  )
+}
+
+/**
+ * A section of a product: a second-level row that holds pages of its own, the
+ * third level. On the expanded rail, and in the sheet on a phone, it is a
+ * group row — a button that opens and closes its pages and never navigates,
+ * with its chevron at the row's end. Its pages sit one step further in, on the
+ * same faces as the rows above them. In the collapsed rail's flyout it is a
+ * labelled block of its pages, never a flyout of its own.
+ *
+ * It opens by default when `activeItem` is one of its pages, and its label
+ * takes the medium weight while it holds the current page; only the page row
+ * is highlighted and carries `aria-current`. Pass `open` and `onOpenChange` to
+ * hold the state yourself — `ApplicationShellNav` does, so a section the user
+ * opened stays open when they navigate elsewhere.
+ */
+function ApplicationShellNavSection({
+  item,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
+}: {
+  item: ApplicationShellNavSection
+  /** Open or closed, when you hold the state. */
+  open?: boolean
+  /** Where an uncontrolled section starts. Defaults to whether it holds `activeItem`. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+}) {
+  const { activeItem } = React.useContext(ApplicationShellContext)
+  const { state, isMobile } = useSidebar()
+  const holdsCurrent = sectionHolds(item, activeItem)
+  const [openState, setOpenState] = React.useState(defaultOpen ?? holdsCurrent)
+  const open = openProp ?? openState
+  const labelId = React.useId()
+  const Icon = item.icon
+  const pages = item.items.map((page) => (
+    <ApplicationShellNavSubItem key={page.id} item={page} />
+  ))
+
+  // Collapsed rail: the product's flyout is already open, and a flyout inside
+  // it would hide the pages behind a second hover. The section is a heading
+  // over its pages instead, ruled off from whatever sits beside it, as a
+  // dropdown-menu sets off its groups.
+  if (state === "collapsed" && !isMobile) {
+    return (
+      <li
+        data-part="application-shell-nav-section"
+        data-slot="application-shell-nav-section"
+        // A rule above unless it opens the list, and one below when a page
+        // follows (a following section draws its own).
+        className="-mx-1 flex flex-col gap-1 border-border px-1 not-first:border-t not-first:pt-1 [&:has(+li:not([data-part=application-shell-nav-section]))]:border-b [&:has(+li:not([data-part=application-shell-nav-section]))]:pb-1"
+      >
+        <div
+          id={labelId}
+          data-slot="application-shell-nav-section-label"
+          className="px-2 pt-1 pb-1.5 text-caption text-muted-foreground"
+        >
+          {item.label}
+        </div>
+        <ul
+          aria-labelledby={labelId}
+          data-slot="application-shell-nav-section-list"
+          className="flex w-full min-w-0 flex-col gap-1"
+        >
+          {pages}
+        </ul>
+      </li>
+    )
+  }
+
+  return (
+    <SidebarMenuSubItem data-part="application-shell-nav-section">
+      <Collapsible
+        open={open}
+        onOpenChange={(next) => {
+          setOpenState(next)
+          onOpenChange?.(next)
+        }}
+      >
+        <CollapsibleTrigger
+          render={
+            <SidebarMenuSubButton
+              // eslint-disable-next-line jsx-a11y/control-has-associated-label -- render template; the label is the child span
+              render={<button type="button" />}
+              className={cn(holdsCurrent && "font-medium")}
+            >
+              {Icon ? <Icon /> : null}
+              <span className="min-w-0 truncate">{item.label}</span>
+              <ChevronRight
+                className={cn("ml-auto transition-transform", open && "rotate-90")}
+              />
+            </SidebarMenuSubButton>
+          }
+        />
+        <CollapsibleContent>
+          <SidebarMenuSub>{pages}</SidebarMenuSub>
+        </CollapsibleContent>
+      </Collapsible>
+    </SidebarMenuSubItem>
   )
 }
 
@@ -901,6 +1070,7 @@ export {
   ApplicationShell,
   ApplicationShellSidebar,
   ApplicationShellNav,
+  ApplicationShellNavSection,
   ApplicationShellSidebarFooter,
   ApplicationShellUserMenu,
   ApplicationShellHeader,
@@ -916,3 +1086,5 @@ export type {
   ApplicationShellNavLeaf,
   ApplicationShellUser,
 }
+// `ApplicationShellNavSection` is both the part and its data type; the value
+// export above carries the type with it.
