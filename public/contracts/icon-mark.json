@@ -1,6 +1,6 @@
 {
-  "version": "v3.0.0",
-  "digest": "8a8098934f4c9db3",
+  "version": "v3.1.0",
+  "digest": "5f0ba267f4a9203a",
   "contract": {
     "id": "icon-mark",
     "label": "Icon mark",
@@ -31,9 +31,9 @@
       {
         "part": "IconMark",
         "name": "tone",
-        "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"slate\"",
+        "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"pine\" | \"slate\"",
         "default": null,
-        "description": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, or the neutral slate — read from the app's one product-to-hue mapping."
+        "description": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, pine, or the neutral slate — read from the app's one product-to-hue mapping."
       },
       {
         "part": "IconMark",
@@ -54,6 +54,7 @@
           "copper",
           "umber",
           "olive",
+          "pine",
           "slate"
         ],
         "default": null
@@ -101,6 +102,14 @@
       },
       {
         "id": "identity-olive-foreground",
+        "family": "identity"
+      },
+      {
+        "id": "identity-pine",
+        "family": "identity"
+      },
+      {
+        "id": "identity-pine-foreground",
         "family": "identity"
       },
       {

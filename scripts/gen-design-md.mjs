@@ -65,7 +65,7 @@ const LEGACY_TOKENS = [
 ];
 // Identity: the product-or-area colour, drawn only as an icon-mark. Each has a
 // white `-foreground`; dark lifts the fills (see the body).
-const IDENTITY = ["indigo", "violet", "plum", "magenta", "copper", "umber", "olive", "slate"];
+const IDENTITY = ["indigo", "violet", "plum", "magenta", "copper", "umber", "olive", "pine", "slate"];
 const TYPE_SCALE = ["caption", "body-sm", "body", "body-lg", "title", "heading", "display"];
 const RADII = ["sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://design.edgecom.ai/schemas/contracts.schema.json",
-  "version": "v3.0.0",
-  "digest": "8a8098934f4c9db3",
+  "version": "v3.1.0",
+  "digest": "5f0ba267f4a9203a",
   "sources": [
     "src/components/ui/*.tsx",
     "src/app/sections.tsx",
@@ -15,7 +15,7 @@
     "withVariants": 35,
     "withBaseUi": 26,
     "undocumented": 1,
-    "tokenReferences": 563
+    "tokenReferences": 565
   },
   "contracts": [
     {
@@ -3707,9 +3707,9 @@
         {
           "part": "IconMark",
           "name": "tone",
-          "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"slate\"",
+          "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"pine\" | \"slate\"",
           "default": null,
-          "description": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, or the neutral slate — read from the app's one product-to-hue mapping."
+          "description": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, pine, or the neutral slate — read from the app's one product-to-hue mapping."
         },
         {
           "part": "IconMark",
@@ -3730,6 +3730,7 @@
             "copper",
             "umber",
             "olive",
+            "pine",
             "slate"
           ],
           "default": null
@@ -3777,6 +3778,14 @@
         },
         {
           "id": "identity-olive-foreground",
+          "family": "identity"
+        },
+        {
+          "id": "identity-pine",
+          "family": "identity"
+        },
+        {
+          "id": "identity-pine-foreground",
           "family": "identity"
         },
         {

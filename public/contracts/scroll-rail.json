@@ -1,6 +1,6 @@
 {
-  "version": "v3.0.0",
-  "digest": "8a8098934f4c9db3",
+  "version": "v3.1.0",
+  "digest": "5f0ba267f4a9203a",
   "contract": {
     "id": "scroll-rail",
     "label": "Scroll rail",

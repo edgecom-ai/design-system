@@ -613,7 +613,7 @@ export const curatedApi: Record<string, CuratedApi> = {
       IconMark: "Solid identity fill (a span) holding one lucide icon in the white glyph colour.",
     },
     propDescriptions: {
-      "IconMark.tone": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, or the neutral slate — read from the app's one product-to-hue mapping.",
+      "IconMark.tone": "Required. The identity hue: indigo, violet, plum, magenta, copper, umber, olive, pine, or the neutral slate — read from the app's one product-to-hue mapping.",
       "IconMark.size": "sm (20 px, 12 px glyph) in a dense row, default (24 px, 14 px glyph) in a card title, lg (32 px, 18 px glyph) in a page header.",
     },
   },

@@ -8,7 +8,7 @@ import { IconMark, type IconMarkTone } from "@/components/ui/icon-mark"
 import { cn } from "@/lib/utils";
 import { Code, Snippet, contrastRatio, resolveRgb } from "./shared";
 
-const SLOTS: IconMarkTone[] = ["indigo", "violet", "plum", "magenta", "copper", "umber", "olive", "slate"];
+const SLOTS: IconMarkTone[] = ["indigo", "violet", "plum", "magenta", "copper", "umber", "olive", "pine", "slate"];
 const STATUS = ["destructive", "warning", "success", "info", "primary"] as const;
 const THEMES = ["light", "dark"] as const;
 type Theme = (typeof THEMES)[number];
@@ -254,9 +254,9 @@ function IdentityPage() {
       </section>
 
       <section id="identity-slots" className="flex scroll-mt-24 flex-col gap-3">
-        <h3 className="text-title">The eight slots</h3>
+        <h3 className="text-title">The nine slots</h3>
         <p className="max-w-2xl text-body text-muted-foreground">
-          Seven hues and one neutral, <Code>slate</Code>. Each is a fill, <Code>identity-*</Code>, with
+          Eight hues and one neutral, <Code>slate</Code>. Each is a fill, <Code>identity-*</Code>, with
           its glyph colour, <Code>identity-*-foreground</Code>, and its own light and dark values. Every
           figure below is measured live from the painted pixels, both themes at once, against the bars
           each slot has to clear.
@@ -268,8 +268,8 @@ function IdentityPage() {
           3:1. Then the nearest status or brand colour (<Code>destructive</Code>, <Code>warning</Code>,{" "}
           <Code>success</Code>, <Code>info</Code>, <Code>primary</Code>), ≥ 0.08 apart, and the nearest
           other identity fill, ≥ 0.065 apart, so neighbours stay distinct side by side. Distances are
-          OKLab. <Code>umber</Code> sits darker than the rest in light: the hues left between the
-          status colours only clear every bar a step down in lightness.
+          OKLab. <Code>umber</Code> and <Code>pine</Code> sit darker than the rest in light: the hues
+          left between the status colours only clear every bar a step down in lightness.
         </p>
       </section>
 

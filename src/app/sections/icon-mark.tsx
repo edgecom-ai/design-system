@@ -17,7 +17,7 @@ const content = {
       {
         id: "icon-mark-tones",
         name: "Tones",
-        description: "One tone per area, each beside the name it marks. Seven hues and the neutral slate.",
+        description: "One tone per area, each beside the name it marks. Eight hues and the neutral slate.",
         preview: <IconMarkDemo />,
         source: dm("icon-mark-demo"),
       },

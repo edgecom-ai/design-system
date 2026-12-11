@@ -84,6 +84,7 @@ colors:
   identity-copper: oklch(0.54 0.13 50)
   identity-umber: oklch(0.4 0.05 42)
   identity-olive: oklch(0.5 0.1 125)
+  identity-pine: oklch(0.42 0.08 170)
   identity-slate: oklch(0.48 0.03 255)
 typography:
   font-family: SF Pro / system-ui sans (var --font-sans)
@@ -170,7 +171,7 @@ Colors are semantic tokens. Reach for the token by **role**, not by how it looks
 - **Relative surfaces:** `track` + `track-active` — the sunken segmented strip and the tab raised on it, in the `tabs` `adaptive` variant. Unlike every other surface token these are an **alpha over whatever is behind them**, not a fixed value: a strip that must read as "one step below my parent" has no absolute lightness, so an opaque one collapses to 1.00:1 the moment it lands on a surface of its own value. Light darkens, dark lightens (dark `background` is already near-black and has nowhere to go). They are the second colour set for that strip, not a replacement — the `default` variant's absolute `muted` track stays the right choice on a plain surface. `table-header` is the same kind of surface, lighter than the track: the `table` `strong` header band, a light step from whatever the table sits on — a `card` included — that stays a band rather than a block.
 - **Charts / commodities:** `chart-1..5` alias the `500` step of the five named commodity ramps `chart-{electricity,water,gas,temperature,emissions}-{100..900}` (one hue per commodity); `chart-misc-{100..900}` is a sixth ramp (violet) for miscellaneous/uncategorized data, outside the `chart-1..5` rotation. All commodity ramps are mode-independent — `100` is the lightest step in both themes.
 - **Legacy line palette (migration only):** `chart-legacy-line-{teal,green,brown,orange,red,magenta,sky,yellow,lime,wine,olive,steel,emerald,cyan,purple}`, `chart-legacy-peak-1..7`, `chart-legacy-window-{high,normal,low}` — the hues a product's *existing* plots are already read by, owned here so that product can delete its literals. Never for a new feature; no Tailwind utility exposes them (see *Legacy line palette*).
-- **Identity:** `identity-{indigo,violet,plum,magenta,copper,umber,olive,slate}`, each with a white `-foreground` — which product or area you are in, drawn only as an `icon-mark` (see *Identity*).
+- **Identity:** `identity-{indigo,violet,plum,magenta,copper,umber,olive,pine,slate}`, each with a white `-foreground` — which product or area you are in, drawn only as an `icon-mark` (see *Identity*).
 - **Sidebar:** `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-accent`, `sidebar-border`, `sidebar-ring` (+ foregrounds).
 
 ### Which shade to use
@@ -217,8 +218,8 @@ Some screens need colour that says **which product or area you are in** — a ho
 - **At most one mark per card or row.**
 - **Named by hue, never by product.** The design system never says which product is which; each app keeps its product-to-hue mapping in one place and reads every mark through it, never a tone chosen at the call site — the same pattern as the legacy line palette's series mapping.
 - **The mark is decorative.** It is `aria-hidden`; the title beside it names the area, so a mark is never the only label.
-- **Eight slots: seven hues and the neutral `slate`.** Every slot is measured on 8-bit sRGB in both themes: its white glyph on the fill ≥ 4.5:1, the fill on `card` ≥ 3:1, every fill ≥ 0.08 OKLab from `destructive`, `warning`, `success`, `info` and `primary`, and every pair of identity fills ≥ 0.065 apart, so neighbours stay distinct side by side. The glyph is pure white, `oklch(1 0 0)`: the 0.985 white of the other foregrounds drops dark `copper` and dark `olive` to 4.49:1.
-- **Where the slots sit close.** `umber` is darker than the others in light (L 0.40 against 0.48–0.54) — the teal–sky band belongs to `success` and `info`, and the hues left between the status colours clear every bar only a step down in lightness. In light, `copper` sits 0.043 from `warning-emphasis`, warning's *text* shade: as a filled mark with a white glyph it does not read as warning text, but never set warning text beside a copper mark to mean the same thing. In dark, `violet` is 0.025 from `chart-misc-500`; a mark never draws data, so the two never share a role.
+- **Nine slots: eight hues and the neutral `slate`.** Every slot is measured on 8-bit sRGB in both themes: its white glyph on the fill ≥ 4.5:1, the fill on `card` ≥ 3:1, every fill ≥ 0.08 OKLab from `destructive`, `warning`, `success`, `info` and `primary`, and every pair of identity fills ≥ 0.065 apart, so neighbours stay distinct side by side. The glyph is pure white, `oklch(1 0 0)`: the 0.985 white of the other foregrounds drops dark `copper` and dark `olive` to 4.49:1.
+- **Where the slots sit close.** `umber` is darker than the others in light (L 0.40 against 0.48–0.54) — the teal–sky band belongs to `success` and `info`, and the hues left between the status colours clear every bar only a step down in lightness. In light, `copper` sits 0.043 from `warning-emphasis`, warning's *text* shade: as a filled mark with a white glyph it does not read as warning text, but never set warning text beside a copper mark to mean the same thing. `pine` takes the teal hue the same way `umber` takes its own: a step below `success` in lightness (L 0.42 against 0.536), 0.118 from it in light and clear of every slot by 0.087 or more in both themes. In dark, `violet` is 0.025 from `chart-misc-500`; a mark never draws data, so the two never share a role.
 
 ### Brand blue is mode-independent
 
@@ -232,7 +233,7 @@ Dark is the `.dark` class on the root; portaled content (dropdowns, popovers, to
 - **Scrim deepens:** light `oklch(0.16 0.01 254 / 0.4)` → dark `oklch(0.08 0.008 254 / 0.7)`.
 - **`primary` unchanged**; `primary-emphasis` lightens to `oklch(0.72 0.14 254)` for text-on-dark.
 - **The active/hover highlight (`accent` / `sidebar-accent`) must stay a subtle light-blue tint** in dark, not a near-neutral grey — if it looks flat, tune `--accent` in `.dark`, not per-component.
-- **Identity fills lift in dark:** +0.05 in lightness (`copper` +0.03, since +0.04 drops its glyph under 4.5:1; `umber` +0.14), so each clears 3:1 on the dark `card` and keeps its white glyph at 4.5:1.
+- **Identity fills lift in dark:** +0.05 in lightness (`copper` +0.03, since +0.04 drops its glyph under 4.5:1; `umber` +0.14, `pine` +0.08, since +0.07 leaves it at 2.99:1), so each clears 3:1 on the dark `card` and keeps its white glyph at 4.5:1.
 - **`-subtle` status pairs must clear 4.5:1 in dark too.** A `-subtle` surface + its `-subtle-foreground` must clear 4.5:1 in dark as well as light; dark often needs its own explicit `-subtle-foreground` (the light `-emphasis` is usually too dark on a dark tint). e.g. dark destructive: surface `oklch(0.27 0.072 27)`, text `oklch(0.87 0.11 22)`.
 
 **Always verify new or tuned colors in both themes** (the live *Semantic colors* page has a contrast meter).
