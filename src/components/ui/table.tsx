@@ -132,7 +132,8 @@ const tableHeaderVariants = cva("[&_tr]:border-t-0 [&_tr]:border-b", {
     // on the row group itself does not travel with the sticky position. It sits
     // above the pinned body cells (`z-10`), still inside the Page layer. The
     // bottom rule is drawn on each cell too: in the collapsed border model a
-    // row border belongs to the grid and would scroll away.
+    // row border belongs to the grid and would scroll away. `TableBody` drops
+    // its first row's top rule, so the two do not stack.
     sticky: {
       true: "sticky top-0 z-20 [&_tr]:border-b-0 [&_th]:bg-(--table-surface) [&_th]:bg-[image:linear-gradient(var(--table-tint,transparent),var(--table-tint,transparent))] [&_th]:shadow-[inset_0_-1px_0_0_var(--color-border)]",
       false: "",
@@ -161,8 +162,23 @@ function TableHeader({
   )
 }
 
+// The first body row drops the top rule every `TableRow` draws. A header draws
+// the line above the body itself — its rows' bottom rule, which the collapsed
+// border model would merge with this one, or a sticky header's cells, which a
+// row rule would double — and a table with no header has no line above its
+// first row. It is read off the first child, and off a row inside a wrapper,
+// since a Design canvas wraps every mounted row.
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
-  return <tbody data-slot="table-body" className={className} {...props} />
+  return (
+    <tbody
+      data-slot="table-body"
+      className={cn(
+        "[&>:first-child]:border-t-0 [&>:first-child>[data-slot=table-row]]:border-t-0",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
@@ -181,8 +197,8 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 // Each row draws its own top rule, so the look owes nothing to sibling
 // position: a Design canvas wraps every mounted row in an element of its own,
 // which made each row the last child and a `last-child` reset strip every
-// divider. The collapsed border model merges the first body row's top rule
-// with the header's bottom one, and the last row needs no bottom rule.
+// divider. The header's rows and the body's first row drop it (see
+// `TableHeader` and `TableBody`), and the last row needs no bottom rule.
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr

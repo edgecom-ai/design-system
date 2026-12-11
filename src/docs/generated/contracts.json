@@ -1,7 +1,7 @@
 {
   "$schema": "../../../schemas/contracts.schema.json",
   "version": "v3.1.0",
-  "digest": "f20003a6c391ed51",
+  "digest": "81f583b168d31105",
   "sources": [
     "src/components/ui/*.tsx",
     "src/app/sections.tsx",
