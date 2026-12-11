@@ -4,7 +4,7 @@
   "design": "Settings.dc.html",
   "title": "Client portal — Settings, Permissions screen",
   "designSystemVersion": "v3.1.0",
-  "designSystemDigest": "e0bc06559cf3ab8d",
+  "designSystemDigest": "57beea10d007f3d7",
   "screens": [
     {
       "id": "permissions",

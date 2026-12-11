@@ -150,9 +150,14 @@ function ToggleGroupItem({
         // Inside the group's clip: no corners of its own, an inset focus ring,
         // and for an outline item only its left border, pulled a pixel under
         // the item before it — so it is the divider between two items and
-        // disappears under the group's frame on the first.
+        // disappears under the group's frame on the first. An outline item is
+        // also pulled a pixel under the frame at the top and the bottom, where
+        // the clip hides it: the frame then sits on the item's edge rather
+        // than outside it, so the strip is the item's height, level with the
+        // controls beside it, at every size. A ghost group draws no frame, so
+        // its items keep their margins.
         connected &&
-          "rounded-none focus-visible:ring-2 focus-visible:ring-inset data-[variant=outline]:-ml-px data-[variant=outline]:border-y-0 data-[variant=outline]:border-r-0",
+          "rounded-none focus-visible:ring-2 focus-visible:ring-inset data-[variant=outline]:-my-px data-[variant=outline]:-ml-px data-[variant=outline]:border-y-0 data-[variant=outline]:border-r-0",
         className
       )}
       {...props}

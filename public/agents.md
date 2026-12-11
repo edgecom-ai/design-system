@@ -42,7 +42,7 @@ A design arrives as a claude.ai Design artifact link — read its files with Cla
 
 <!-- @@GENERATED:contracts — from src/docs/generated/contracts.json by scripts/gen-agents-md.mjs (run `pnpm docs:gen`); do not hand-edit until the closing marker -->
 
-Contracts at **v3.1.0**, digest `e0bc06559cf3ab8d` — 68 components, 20 with authored selection criteria. The version and digest are stamped into every file below; a design or an app built against a different digest is working from a different system.
+Contracts at **v3.1.0**, digest `57beea10d007f3d7` — 68 components, 20 with authored selection criteria. The version and digest are stamped into every file below; a design or an app built against a different digest is working from a different system.
 
 | Address | What it is |
 |---|---|
