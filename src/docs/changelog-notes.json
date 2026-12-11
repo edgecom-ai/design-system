@@ -10,6 +10,9 @@
   },
   "//releases": "Release key (git tag, or the YYYY-MM-DD date while the repo is untagged, or \"unreleased\") -> a title and a lead-in paragraph for that release.",
   "releases": {
+    "v3.2.1": {
+      "summary": "Version 3.2.1 brings a connected strip back to the height of the controls beside it; no change in it breaks an existing install. Since 3.1, a connected outline toggle group and an input-otp group drew their shared frame outside their items and stood two pixels taller than them, so the range presets in a chart header sat a pixel above the buttons and toggle beside them. Each item now runs a pixel under the frame at the top and the bottom, so the strip is the height of its items at every size, and it still holds when a Design canvas wraps each item in an element of its own."
+    },
     "v3.2.0": {
       "summary": "Version 3.2 gives the application shell a third level of navigation; no change in it breaks an existing install. A sub-item with pages of its own is a section: on the expanded rail and in the phone's sheet it is a group row that opens and closes its pages, and in the collapsed rail's flyout it lists them under its name. A section opens when it holds the current page and stays as the user leaves it after that. Three levels is the deepest the rail goes, and deeper data is a type error. The rail's footer and account menu also stay put while a long menu scrolls above them."
     },
