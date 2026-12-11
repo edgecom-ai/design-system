@@ -1,7 +1,7 @@
 {
   "$schema": "../../../schemas/contracts.schema.json",
   "version": "v3.1.0",
-  "digest": "81f583b168d31105",
+  "digest": "f2b6342faf2b9510",
   "sources": [
     "src/components/ui/*.tsx",
     "src/app/sections.tsx",
@@ -488,7 +488,7 @@
         },
         {
           "name": "ApplicationShellSidebar",
-          "description": "The rail: logo header (mark only when collapsed) above whatever navigation and footer are passed as children. headerContent sits under the logo, hidden on the collapsed rail; the shell puts the location switcher there on a phone."
+          "description": "The rail: logo header (mark only when collapsed), the navigation passed as children, which scrolls on its own when it outgrows the rail, and footer, docked under it outside that scroll so a long open menu never moves it. headerContent sits under the logo, hidden on the collapsed rail; the shell puts the location switcher there on a phone."
         },
         {
           "name": "ApplicationShellNav",
@@ -619,7 +619,8 @@
         "The theme toggle flips `.dark` on `<html>`; nothing inside the shell hand-picks a dark colour.",
         "The content area paints `muted` in both themes and the page's cards sit on it; a page never repaints that surface. A tab strip placed straight on it takes the `adaptive` or `line` variant, and a field or select trigger placed straight on it takes `surface=\"page\"`.",
         "**The page's breadcrumb is the shell's `heading`**, rendered after the rail toggle in the top bar. The page itself starts at its H1 and carries no breadcrumb of its own.",
-        "**The content area already pads the page** (`p-4`, `md:p-6`): a page adds no padding and no max-width of its own. Its cards sit on the `muted` content area edge to edge of that padding."
+        "**The content area already pads the page** (`p-4`, `md:p-6`): a page adds no padding and no max-width of its own. Its cards sit on the `muted` content area edge to edge of that padding.",
+        "The rail's navigation scrolls on its own when it outgrows the rail; the footer navigation and the account menu stay docked under it."
       ],
       "behavior": {
         "loading": "The page's own loading state renders inside `ApplicationShellContent`; the frame itself never skeletons.",

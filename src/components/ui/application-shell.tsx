@@ -270,6 +270,12 @@ function ApplicationShell({
               <ShellBreakpoint phone>{locationSwitcher({ align: "start" })}</ShellBreakpoint>
             ) : null
           }
+          footer={
+            <ApplicationShellSidebarFooter>
+              {footerNav?.length ? <ApplicationShellNav items={footerNav} bare /> : null}
+              {user ? <ApplicationShellUserMenu user={user}>{userMenu}</ApplicationShellUserMenu> : null}
+            </ApplicationShellSidebarFooter>
+          }
         >
           {(isGrouped(nav) ? nav : [nav]).map((group, i) => (
             <React.Fragment key={i}>
@@ -277,10 +283,6 @@ function ApplicationShell({
               <ApplicationShellNav items={group} />
             </React.Fragment>
           ))}
-          <ApplicationShellSidebarFooter>
-            {footerNav?.length ? <ApplicationShellNav items={footerNav} bare /> : null}
-            {user ? <ApplicationShellUserMenu user={user}>{userMenu}</ApplicationShellUserMenu> : null}
-          </ApplicationShellSidebarFooter>
         </ApplicationShellSidebar>
         <SidebarInset className="min-w-0 overflow-hidden">
           <ApplicationShellHeader heading={heading}>
@@ -309,12 +311,16 @@ function ApplicationShell({
 // Sidebar column
 // ---------------------------------------------------------------------------
 
-/** The rail: logo header, then whatever navigation and footer are passed as children. */
+/**
+ * The rail: logo header, then the navigation passed as children, which scrolls
+ * on its own when it outgrows the rail, then `footer`, which stays put.
+ */
 function ApplicationShellSidebar({
   className,
   children,
   collapsible = "icon",
   headerContent,
+  footer,
   ...props
 }: React.ComponentProps<typeof Sidebar> & {
   /**
@@ -322,6 +328,12 @@ function ApplicationShellSidebar({
    * here on a phone. Hidden while the rail is collapsed to icons.
    */
   headerContent?: React.ReactNode
+  /**
+   * Docked under the navigation, outside its scroll — typically an
+   * `ApplicationShellSidebarFooter`. A long open menu scrolls past it and
+   * never moves it.
+   */
+  footer?: React.ReactNode
 }) {
   return (
     <Sidebar
@@ -349,6 +361,7 @@ function ApplicationShellSidebar({
         ) : null}
       </SidebarHeader>
       <SidebarContent>{children}</SidebarContent>
+      {footer}
     </Sidebar>
   )
 }
