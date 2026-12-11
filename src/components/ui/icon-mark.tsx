@@ -18,6 +18,7 @@ const iconMarkVariants = cva(
         copper: "bg-identity-copper text-identity-copper-foreground",
         umber: "bg-identity-umber text-identity-umber-foreground",
         olive: "bg-identity-olive text-identity-olive-foreground",
+        pine: "bg-identity-pine text-identity-pine-foreground",
         slate: "bg-identity-slate text-identity-slate-foreground",
       },
       size: {

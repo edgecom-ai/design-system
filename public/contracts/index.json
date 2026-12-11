@@ -1,6 +1,6 @@
 {
-  "version": "v3.0.0",
-  "digest": "8a8098934f4c9db3",
+  "version": "v3.1.0",
+  "digest": "5f0ba267f4a9203a",
   "contracts": "https://design.edgecom.ai/contracts.json",
   "docs": "https://design.edgecom.ai/design.md",
   "guide": "https://design.edgecom.ai/agents.md",
@@ -10,7 +10,7 @@
     "withVariants": 35,
     "withBaseUi": 26,
     "undocumented": 1,
-    "tokenReferences": 563
+    "tokenReferences": 565
   },
   "components": [
     {
@@ -938,6 +938,7 @@
             "copper",
             "umber",
             "olive",
+            "pine",
             "slate"
           ],
           "default": null

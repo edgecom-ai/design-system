@@ -10,6 +10,7 @@ import {
   MusicIcon,
   SettingsIcon,
   SproutIcon,
+  TreePineIcon,
 } from "lucide-react"
 
 // One area per tone. An app keeps this mapping in one place and reads every
@@ -22,6 +23,7 @@ const areas: { name: string; tone: IconMarkTone; icon: ReactNode }[] = [
   { name: "Workshop", tone: "copper", icon: <HammerIcon /> },
   { name: "Trails", tone: "umber", icon: <MountainIcon /> },
   { name: "Garden", tone: "olive", icon: <SproutIcon /> },
+  { name: "Forest", tone: "pine", icon: <TreePineIcon /> },
   { name: "Settings", tone: "slate", icon: <SettingsIcon /> },
 ]
 

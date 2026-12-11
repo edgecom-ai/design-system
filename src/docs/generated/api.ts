@@ -545,7 +545,7 @@ export const generatedApi: Record<string, GeneratedApi> = {
       {
         "part": "IconMark",
         "name": "tone",
-        "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"slate\""
+        "type": "\"indigo\" | \"violet\" | \"plum\" | \"magenta\" | \"copper\" | \"umber\" | \"olive\" | \"pine\" | \"slate\""
       },
       {
         "part": "IconMark",

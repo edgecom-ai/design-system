@@ -3,8 +3,8 @@
   "schemaVersion": "1",
   "design": "Settings.dc.html",
   "title": "Client portal — Settings, Permissions screen",
-  "designSystemVersion": "v3.0.0",
-  "designSystemDigest": "8a8098934f4c9db3",
+  "designSystemVersion": "v3.1.0",
+  "designSystemDigest": "5f0ba267f4a9203a",
   "screens": [
     {
       "id": "permissions",

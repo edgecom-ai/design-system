@@ -185,11 +185,11 @@ export const sections: Section[] = [
     label: "Identity colors",
     group: "Foundations",
     description:
-      "Eight hues that say which product or area you are in, drawn only as an icon mark, with their measured contrast in light and dark.",
+      "Nine hues that say which product or area you are in, drawn only as an icon mark, with their measured contrast in light and dark.",
     install: "@edgecom/theme @edgecom/icon-mark",
     toc: [
       { id: "identity-usage", name: "A mark, and nothing else" },
-      { id: "identity-slots", name: "The eight slots" },
+      { id: "identity-slots", name: "The nine slots" },
       { id: "identity-mapping", name: "One mapping per app" },
     ],
   },

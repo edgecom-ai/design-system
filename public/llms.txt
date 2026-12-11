@@ -33,7 +33,7 @@ Browse every component in light/dark with copyable code at [design.edgecom.ai](h
 ## Foundations
 
 - [Semantic colors](https://design.edgecom.ai/foundations/colors/): Semantic color tokens that adapt automatically between light and dark themes.
-- [Identity colors](https://design.edgecom.ai/foundations/identity/): Eight hues that say which product or area you are in, drawn only as an icon mark, with their measured contrast in light and dark.
+- [Identity colors](https://design.edgecom.ai/foundations/identity/): Nine hues that say which product or area you are in, drawn only as an icon mark, with their measured contrast in light and dark.
 - [Chart ramp](https://design.edgecom.ai/foundations/charts/): Categorical hues and sequential tint ramps for charting each commodity, plus the legacy line palette kept for migrating existing plots.
 - [Typography](https://design.edgecom.ai/foundations/typography/): The type scale, tabular figures, and heading styles used across the platform.
 - [Logo](https://design.edgecom.ai/foundations/logo/): The Edgecom wordmark and glyph, with clear-space and color guidance.
