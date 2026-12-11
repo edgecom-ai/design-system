@@ -115,8 +115,10 @@ function Table({
 // a light, relative band that steps from whatever the table sits on — a `card`,
 // a `muted` page, a panel, an overlay. `muted` is an absolute fill for a table
 // on `background` only; on a `card` it repeats the page surface. A filled
-// header drops the row hover, which would only wash the band out.
-const tableHeaderVariants = cva("[&_tr]:border-b", {
+// header drops the row hover, which would only wash the band out. Its rows also
+// drop the top rule every `TableRow` draws, so no line runs above the column
+// names — the header's rule sits under them.
+const tableHeaderVariants = cva("[&_tr]:border-t-0 [&_tr]:border-b", {
   variants: {
     variant: {
       default: "",
