@@ -10,6 +10,9 @@
   },
   "//releases": "Release key (git tag, or the YYYY-MM-DD date while the repo is untagged, or \"unreleased\") -> a title and a lead-in paragraph for that release.",
   "releases": {
+    "v3.2.0": {
+      "summary": "Version 3.2 gives the application shell a third level of navigation; no change in it breaks an existing install. A sub-item with pages of its own is a section: on the expanded rail and in the phone's sheet it is a group row that opens and closes its pages, and in the collapsed rail's flyout it lists them under its name. A section opens when it holds the current page and stays as the user leaves it after that. Three levels is the deepest the rail goes, and deeper data is a type error. The rail's footer and account menu also stay put while a long menu scrolls above them."
+    },
     "v3.1.1": {
       "summary": "Version 3.1.1 puts back the lines a table drew before 3.1; no change in it breaks an existing install. No line runs above the column names, or above the first row of a table with no header, and a sticky header draws one rule under its column names instead of two. The dividers between rows still hold when a Design canvas wraps each row in an element of its own."
     },
