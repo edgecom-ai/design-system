@@ -10,6 +10,9 @@
   },
   "//releases": "Release key (git tag, or the YYYY-MM-DD date while the repo is untagged, or \"unreleased\") -> a title and a lead-in paragraph for that release.",
   "releases": {
+    "v3.1.1": {
+      "summary": "Version 3.1.1 puts back the lines a table drew before 3.1; no change in it breaks an existing install. No line runs above the column names, or above the first row of a table with no header, and a sticky header draws one rule under its column names instead of two. The dividers between rows still hold when a Design canvas wraps each row in an element of its own."
+    },
     "v3.1.0": {
       "summary": "Version 3.1 keeps the V3 number, but two changes break an existing install. An outline ToggleGroup with no spacing prop now renders connected; pass layout=\"spaced\" to keep the frame. The application shell's building switcher is now a location switcher: buildings, building and onBuildingChange become locations ({ id, name, meta? }), location (an id) and onLocationChange, and ApplicationShellBuildingSwitcher becomes ApplicationShellLocationSwitcher. The new switcher searches its list, still names a single location, holds its place while loading and moves into the rail on a phone, and the shell is bound to the viewport with the page's breadcrumb in its top bar. New in this release: identity colours and the icon mark that draws them, a radial gauge, the scroll rail, pinned table columns and header fills, a surface variant for fields and toggles on the muted page body, five chart tokens behind every plot with one standard chart header, and a label colour for every solid status fill. Dialogs stay inside the screen and wrap long text on phones, quiet controls show their hover on a muted panel in both themes, and the calendar, multi-select, stepper, alert and field get fixes. The design system also publishes as a Claude Design System artifact."
     },
