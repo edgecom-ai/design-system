@@ -377,6 +377,7 @@ export const apiHighlight: Record<string, string> = {
   "ApplicationShell": "<span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">ApplicationShell</span>",
   "ApplicationShellSidebar": "<span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">ApplicationShellSidebar</span>",
   "ApplicationShellNav": "<span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">ApplicationShellNav</span>",
+  "ApplicationShellNavSection": "<span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">ApplicationShellNavSection</span>",
   "ApplicationShellSidebarFooter": "<span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">ApplicationShellSidebarFooter</span>",
   "ApplicationShellUserMenu": "<span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">ApplicationShellUserMenu</span>",
   "ApplicationShellHeader": "<span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">ApplicationShellHeader</span>",

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../schemas/contracts.schema.json",
   "version": "v3.1.0",
-  "digest": "f2b6342faf2b9510",
+  "digest": "e0bc06559cf3ab8d",
   "sources": [
     "src/components/ui/*.tsx",
     "src/app/sections.tsx",
@@ -492,7 +492,11 @@
         },
         {
           "name": "ApplicationShellNav",
-          "description": "One navigation group from items — pass nav as an array of groups to draw a separator between them. An item with sub-items renders as a collapsible submenu that becomes a hover flyout on the collapsed rail; sub-items carry icons too. `bare` drops the group padding, for the footer."
+          "description": "One navigation group from items — pass nav as an array of groups to draw a separator between them. An item with sub-items renders as a collapsible submenu that becomes a hover flyout on the collapsed rail; sub-items carry icons too, and a sub-item with items of its own renders as an ApplicationShellNavSection. It holds each section's open state, so a section the user opened stays open as they navigate. `bare` drops the group padding, for the footer."
+        },
+        {
+          "name": "ApplicationShellNavSection",
+          "description": "The third level: a sub-item that holds pages of its own. On the expanded rail and the phone's sheet it is a group row — a button with aria-expanded that opens and closes its pages and never navigates, its chevron at the row's end — with the pages one step further in on the same faces as the rows above. It opens by default when activeItem is one of its pages and takes the medium weight while it holds it; only the page row is highlighted and carries aria-current. In the collapsed rail's flyout it is a labelled block of its pages, ruled off from its neighbours, never a flyout of its own. Pass open and onOpenChange to hold its state."
         },
         {
           "name": "ApplicationShellSidebarFooter",
@@ -620,6 +624,8 @@
         "The content area paints `muted` in both themes and the page's cards sit on it; a page never repaints that surface. A tab strip placed straight on it takes the `adaptive` or `line` variant, and a field or select trigger placed straight on it takes `surface=\"page\"`.",
         "**The page's breadcrumb is the shell's `heading`**, rendered after the rail toggle in the top bar. The page itself starts at its H1 and carries no breadcrumb of its own.",
         "**The content area already pads the page** (`p-4`, `md:p-6`): a page adds no padding and no max-width of its own. Its cards sit on the `muted` content area edge to edge of that padding.",
+        "**Navigation goes three levels deep at most — product, section, page.** A sub-item with `items` of its own is a section: a group row that opens and closes its pages and never navigates, so it takes no `href`, and a fourth level is a type error. A section opens by default when `activeItem` is one of its pages; after that, open or closed is the user's. On the collapsed rail the product's flyout lists each section as a labelled block of its pages, never a flyout of its own.",
+        "**Take the third level for a product whose sections each hold several pages.** Two or three sibling views of one page are `tabs` on that page, not a section; a section with a single page is that page, one level up.",
         "The rail's navigation scrolls on its own when it outgrows the rail; the footer navigation and the account menu stay docked under it."
       ],
       "behavior": {
@@ -631,10 +637,12 @@
         "attributes": [
           "aria-current",
           "aria-label",
+          "aria-labelledby",
           "aria-pressed"
         ],
         "requirements": [
           "`aria-current=\"page\"` is set on the active item; keep `activeItem` in step with the route.",
+          "A section row is a button with `aria-expanded` that controls its list of pages; only the page itself carries `aria-current`, and a closed section's pages are out of the tab order.",
           "Every icon-only control in `actions` carries an `aria-label` and a `tooltip`."
         ]
       },
@@ -645,7 +653,9 @@
         "A hand-rolled sidebar plus header on one screen and the shell on another.",
         "A page that ships without the shell because the prompt only described the page.",
         "A page that wraps itself in `p-6` or `max-w-7xl mx-auto` inside the shell — the content area pads, and pages fill it.",
-        "A breadcrumb drawn inside the page above the H1 — inside the shell it goes in the `heading` slot."
+        "A breadcrumb drawn inside the page above the H1 — inside the shell it goes in the `heading` slot.",
+        "A section that holds two or three views of one page — those are tabs on the page.",
+        "A fourth level of navigation, or a section that is also a page — give that page a row of its own inside the section."
       ],
       "status": "stable",
       "replaces": null,
